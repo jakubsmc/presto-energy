@@ -15,8 +15,7 @@
   },
   "fonts": {
     "display": "'Archivo Black', 'Arial Black', system-ui, sans-serif",
-    "body": "'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif",
-    "logo": "'Arial Black', 'Archivo Black', sans-serif"
+    "body": "'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
   },
   "radius": "28px"
 }
