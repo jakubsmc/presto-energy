@@ -54,5 +54,4 @@ Secret key nikdy nepatří do kódu, do chatu ani do prohlížeče. Publishable 
 - [ ] Doplněná doba uchování a údaje o Netlify v zásadách ochrany osobních údajů
 - [ ] Zásady ochrany osobních údajů zkontrolované právníkem
 - [ ] Texty bez nepovolených zdravotních tvrzení (o kofeinu žádná tvrzení nejsou povolena)
-- [ ] Logo s textem převedeným na křivky (`Logo.astro`)
 - [ ] OG obrázek `public/images/og.png` (1200×630)

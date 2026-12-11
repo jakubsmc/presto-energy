@@ -189,7 +189,6 @@ collections:
             fields:
               - { label: Nadpisy, name: display, widget: string }
               - { label: Text, name: body, widget: string }
-              - { label: Logo, name: logo, widget: string }
           - { label: Zaoblení rohů, name: radius, widget: string }
 
   - name: legal
