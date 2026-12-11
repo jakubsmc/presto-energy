@@ -5,8 +5,14 @@ backend:
   name: github
   repo: jakubsmc/presto-energy
   branch: main
+  # "[skip netlify]" = saving in the CMS does NOT trigger a deploy (each production
+  # deploy costs Netlify credits). Publish edits with Netlify -> Deploys -> Trigger deploy.
   commit_messages:
-    update: "content: update {{slug}}"
+    create: "content: create {{collection}} {{slug}} [skip netlify]"
+    update: "content: update {{collection}} {{slug}} [skip netlify]"
+    delete: "content: delete {{collection}} {{slug}} [skip netlify]"
+    uploadMedia: "content: upload {{path}} [skip netlify]"
+    deleteMedia: "content: delete {{path}} [skip netlify]"
 
 site_url: https://presto-energy.netlify.app
 locale: cs

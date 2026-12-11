@@ -21,6 +21,15 @@ Teaserový web s waitlistem pro značku PRESTO (pracovní název).
 
 Všechno výše jde upravit i přes `/admin`.
 
+## Nasazování a kredity Netlify
+
+Netlify Free = 300 kreditů/měsíc, produkční nasazení = 15 kreditů (≈ 20 nasazení/měsíc).
+Při vyčerpání se web pozastaví.
+
+- Uložení v `/admin` **nespouští** nasazení (commit obsahuje `[skip netlify]`).
+  Po dokončení úprav: Netlify → Deploys → **Trigger deploy**.
+- Vývoj probíhá ve větvi `dev` (náhledy zdarma), do `main` se slučují hotové celky.
+
 ## Lokální vývoj
 
 ```bash
