@@ -3,6 +3,14 @@ import home from '../content/home.json';
 import product from '../content/product.json';
 const { composition } = home;
 const hasNrv = product.composition.some((r) => r.nrv);
+// "40000" -> "40 000 %", "15 %" stays as is
+const fmt = (v: string) => {
+  const t = String(v ?? '').trim();
+  if (!t) return '';
+  const n = Number(t.replace(/\s|%/g, '').replace(',', '.'));
+  const num = Number.isFinite(n) && /^[\d\s.,]+%?$/.test(t) ? new Intl.NumberFormat('cs-CZ').format(n) : t.replace(/\s*%$/, '');
+  return `${num} %`;
+};
 ---
 <section class="composition section" id="slozeni" aria-labelledby="composition-title">
   <div class="container composition__grid">
@@ -26,8 +34,8 @@ const hasNrv = product.composition.some((r) => r.nrv);
           {product.composition.map((row) => (
             <tr>
               <th scope="row">{row.name}</th>
-              <td>{row.amount} {row.unit}</td>
-              {hasNrv && <td>{row.nrv || '–'}</td>}
+              <td>{/^\d+$/.test(String(row.amount)) ? new Intl.NumberFormat('cs-CZ').format(Number(row.amount)) : row.amount} {row.unit}</td>
+              {hasNrv && <td>{fmt(row.nrv) || '–'}</td>}
             </tr>
           ))}
         </tbody>
