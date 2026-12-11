@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+import home from '../content/home.json';
+---
+<header class="header">
+  <div class="container header__inner">
+    <a href="/" class="header__logo" aria-label="PRESTO – úvod"><Logo variant="onLight" /></a>
+    <a href="/#waitlist" class="btn header__cta">{home.hero.cta}</a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    background: color-mix(in srgb, var(--c-background) 78%, transparent);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid color-mix(in srgb, var(--c-line) 70%, transparent);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .header__logo :global(.logo) {
+    width: 112px;
+  }
+  .header__cta {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+  }
+</style>

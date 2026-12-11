@@ -1,0 +1,49 @@
+# PRESTO – web
+
+Teaserový web s waitlistem pro značku PRESTO (pracovní název).
+
+- **Astro** (statický web) → hosting **Netlify**
+- **Sveltia CMS** na `/admin`: editace textů, složení, FAQ, dotazníku, barev a údajů provozovatele
+- **Netlify Function** `netlify/functions/waitlist.mts` → zapisuje do **Supabase** (tabulka `waitlist`, RLS zapnuté)
+
+## Kde co je
+
+| Co | Soubor |
+|---|---|
+| Název značky, provozovatel (IČO…), SEO | `src/content/site.json` |
+| Barvy a písma (design tokeny) | `src/content/theme.json` |
+| Texty úvodní stránky | `src/content/home.json` |
+| Složení, dávkování, varování, zdravotní tvrzení | `src/content/product.json` |
+| FAQ | `src/content/faq.json` |
+| Dotazník a znění souhlasů | `src/content/survey.json` |
+| Právní dokumenty (Markdown) | `src/content/legal/*.md` |
+| SQL pro databázi | `supabase/migrations/*.sql` |
+
+Všechno výše jde upravit i přes `/admin`.
+
+## Lokální vývoj
+
+```bash
+npm install
+npm run dev
+```
+
+## Proměnné prostředí (Netlify → Site configuration → Environment variables)
+
+| Proměnná | Hodnota |
+|---|---|
+| `SUPABASE_URL` | Supabase → Project Settings → API → Project URL |
+| `SUPABASE_SECRET_KEY` | Supabase → Project Settings → API Keys → **Secret key** (`sb_secret_…`) |
+
+Secret key nikdy nepatří do kódu, do chatu ani do prohlížeče. Publishable key web nepotřebuje.
+
+## Checklist před spuštěním
+
+- [ ] Spuštěná migrace `supabase/migrations/0001_waitlist.sql`
+- [ ] Nastavené proměnné prostředí v Netlify, otestovaný zápis
+- [ ] Doplněné údaje provozovatele (`/admin` → Nastavení)
+- [ ] Doplněná doba uchování a údaje o Netlify v zásadách ochrany osobních údajů
+- [ ] Zásady ochrany osobních údajů zkontrolované právníkem
+- [ ] Texty bez nepovolených zdravotních tvrzení (o kofeinu žádná tvrzení nejsou povolena)
+- [ ] Logo s textem převedeným na křivky (`Logo.astro`)
+- [ ] OG obrázek `public/images/og.png` (1200×630)

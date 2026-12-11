@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "question": "Co je PRESTO?", "answer": "Doplněk stravy ve formě tenkého papírku, který se rozpustí na jazyku. Obsahuje kofein, L-theanin a vitamin B12." },
+    { "question": "Kdy bude PRESTO k dostání?", "answer": "Prodej plánujeme v první polovině roku 2027. Přesný termín pošleme všem na waitlistu jako první." },
+    { "question": "Kolik stojí?", "answer": "Cenu zveřejníme před spuštěním prodeje." },
+    { "question": "Kolik papírků denně můžu použít?", "answer": "Doporučená denní dávka je 1 papírek. Nepřekračujte ji." },
+    { "question": "Pro koho PRESTO není?", "answer": "Pro děti, těhotné a kojící ženy a osoby citlivé na kofein." },
+    { "question": "Zavazuje mě zápis na waitlist k nákupu?", "answer": "Ne. Zápis je zdarma a nezávazný. Z odběru se můžete kdykoli odhlásit." }
+  ]
+}

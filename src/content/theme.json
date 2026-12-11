@@ -1,0 +1,22 @@
+{
+  "colors": {
+    "brand": "#4ADEBE",
+    "brandDeep": "#1FA98A",
+    "brandSoft": "#E9FBF6",
+    "logoLight": "#B4FDEF",
+    "logoMid": "#82FDE4",
+    "logoStrong": "#5AFCDB",
+    "accent": "#F2F23A",
+    "ink": "#0A2621",
+    "inkSoft": "#4A615C",
+    "background": "#FFFFFF",
+    "surface": "#F5FBF9",
+    "line": "#DCEBE7"
+  },
+  "fonts": {
+    "display": "'Archivo Black', 'Arial Black', system-ui, sans-serif",
+    "body": "'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "logo": "'Arial Black', 'Archivo Black', sans-serif"
+  },
+  "radius": "28px"
+}

@@ -1,0 +1,39 @@
+{
+  "hero": {
+    "eyebrow": "Brzy v prodeji",
+    "title": "Energie, která se vejde do peněženky.",
+    "lead": "Orálně rozpustný papírek s kofeinem, L‑theaninem a vitaminem B12, který přispívá ke snížení míry únavy a vyčerpání.",
+    "cta": "Chci vědět první"
+  },
+  "statement": "Žádná voda. Žádný kelímek. Jen papírek na jazyk.",
+  "features": {
+    "title": "Malý formát. Velký rozdíl.",
+    "items": [
+      { "title": "Bez vody", "text": "Papírek položíte na jazyk a necháte rozpustit. Nic víc." },
+      { "title": "Do kapsy", "text": "30 papírků v tenké krabičce. Do peněženky, batohu i saka." },
+      { "title": "Svěží máta", "text": "Příchuť Spearmint – čistá, svěží máta." }
+    ]
+  },
+  "steps": {
+    "title": "Jak na to",
+    "items": [
+      { "title": "Vyndejte", "text": "Vytáhněte jeden papírek z krabičky." },
+      { "title": "Položte", "text": "Položte ho na jazyk." },
+      { "title": "Nechte rozpustit", "text": "Za chvíli je pryč. Bez zapíjení." }
+    ]
+  },
+  "composition": {
+    "title": "Co je uvnitř",
+    "note": "Složení není finální. Konečné hodnoty zveřejníme před zahájením prodeje."
+  },
+  "waitlist": {
+    "title": "Buďte u toho první.",
+    "lead": "Zapište svůj e-mail. Jakmile bude PRESTO k dostání, dáme vám vědět. Zdarma a nezávazně.",
+    "submit": "Zapsat se",
+    "success": "Hotovo! Jste na seznamu. Ozveme se, jakmile bude PRESTO dostupné.",
+    "error": "Něco se pokazilo. Zkuste to prosím znovu za chvíli."
+  },
+  "faq": {
+    "title": "Časté otázky"
+  }
+}

@@ -1,0 +1,73 @@
+---
+import '@fontsource/archivo-black/400.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import site from '../content/site.json';
+import theme from '../content/theme.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description = site.defaultDescription, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | ${site.brandName}` : site.defaultTitle;
+const canonical = new URL(Astro.url.pathname, site.siteUrl).href;
+
+// theme.json -> CSS custom properties (single source of truth for design tokens)
+const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
+const safe = (v: string) => String(v).replace(/[<>{};]/g, '');
+const vars = [
+  ...Object.entries(theme.colors).map(([k, v]) => `--c-${kebab(k)}:${safe(v)}`),
+  ...Object.entries(theme.fonts).map(([k, v]) => `--font-${kebab(k)}:${safe(v)}`),
+  `--radius:${safe(theme.radius)}`,
+].join(';');
+---
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+    />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={theme.colors.brand} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/og.png', site.siteUrl).href} />
+    <meta property="og:locale" content="cs_CZ" />
+    <style set:html={`:root{${vars}}`}></style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Přeskočit na obsah</a>
+    <slot />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: var(--c-ink);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+</style>

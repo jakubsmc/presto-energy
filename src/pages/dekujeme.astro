@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import home from '../content/home.json';
+---
+<Base title="Děkujeme" noindex>
+  <Header />
+  <main id="main" class="container simple">
+    <h1>Děkujeme!</h1>
+    <p class="lead">{home.waitlist.success}</p>
+    <a class="btn" href="/">Zpět na úvod</a>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .simple {
+    padding-block: 160px 8rem;
+    min-height: 70vh;
+  }
+  .simple .lead {
+    margin-bottom: 2rem;
+  }
+</style>

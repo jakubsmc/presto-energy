@@ -1,0 +1,128 @@
+---
+import home from '../content/home.json';
+import product from '../content/product.json';
+const { composition } = home;
+const hasNrv = product.composition.some((r) => r.nrv);
+---
+<section class="composition section" id="slozeni" aria-labelledby="composition-title">
+  <div class="container composition__grid">
+    <div data-reveal>
+      <h2 id="composition-title">{composition.title}</h2>
+      <p class="lead">{product.healthClaim}</p>
+      <p class="composition__note">{composition.note}</p>
+    </div>
+
+    <div class="composition__panel" data-reveal style="--reveal-delay:120ms">
+      <table>
+        <caption class="visually-hidden">Obsah účinných látek v 1 dávce</caption>
+        <thead>
+          <tr>
+            <th scope="col">V {product.servingLabel}</th>
+            <th scope="col">Množství</th>
+            {hasNrv && <th scope="col">% RHP*</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {product.composition.map((row) => (
+            <tr>
+              <th scope="row">{row.name}</th>
+              <td>{row.amount} {row.unit}</td>
+              {hasNrv && <td>{row.nrv || '–'}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {hasNrv && <p class="composition__foot">* {product.nrvFootnote}</p>}
+
+      <h3>Složení</h3>
+      <p class="composition__small">{product.ingredients}</p>
+
+      <h3>Doporučené dávkování</h3>
+      <p class="composition__small">{product.dosage}</p>
+
+      <div class="warning" role="note" aria-label="Upozornění">
+        <h3>Upozornění</h3>
+        <ul>
+          {product.warnings.map((w) => <li>{w}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .composition {
+    background: var(--c-surface);
+  }
+  .composition__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .composition__note {
+    color: var(--c-ink-soft);
+    font-size: 0.95rem;
+  }
+  .composition__panel {
+    background: var(--c-background);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0.5rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--c-line);
+    font-weight: 500;
+  }
+  thead th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c-ink-soft);
+    border-bottom: 2px solid var(--c-brand);
+  }
+  td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+  .composition__panel h3 {
+    font-size: 1rem;
+    margin: 1.75rem 0 0.4rem;
+    letter-spacing: 0;
+  }
+  .composition__small,
+  .composition__foot {
+    font-size: 0.92rem;
+    color: var(--c-ink-soft);
+    margin: 0;
+  }
+  .warning {
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: calc(var(--radius) / 2);
+    background: var(--c-brand-soft);
+    border-left: 4px solid var(--c-brand-deep);
+  }
+  .warning h3 {
+    margin-top: 0;
+  }
+  .warning ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 820px) {
+    .composition__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

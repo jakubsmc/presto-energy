@@ -1,0 +1,61 @@
+---
+import home from '../content/home.json';
+import faq from '../content/faq.json';
+---
+<section class="faq section" id="faq" aria-labelledby="faq-title">
+  <div class="container faq__inner">
+    <h2 id="faq-title" data-reveal>{home.faq.title}</h2>
+    <div class="faq__list">
+      {faq.items.map((item) => (
+        <details>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__inner {
+    max-width: 820px;
+  }
+  .faq__list {
+    margin-top: 2rem;
+    border-top: 1px solid var(--c-line);
+  }
+  details {
+    border-bottom: 1px solid var(--c-line);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.4rem 2.5rem 1.4rem 0;
+    font-weight: 650;
+    font-size: 1.1rem;
+    position: relative;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--c-brand-deep);
+    transition: transform 0.25s ease;
+  }
+  details[open] summary::after {
+    transform: translateY(-50%) rotate(45deg);
+  }
+  details p {
+    color: var(--c-ink-soft);
+    padding-bottom: 1.4rem;
+    margin: 0;
+    max-width: 62ch;
+  }
+</style>

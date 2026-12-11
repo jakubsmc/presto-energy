@@ -1,0 +1,55 @@
+---
+/**
+ * PRESTO wordmark, rebuilt from the supplied logo SVG.
+ * NOTE: the source logo uses live text in Arial Black. Until we receive a
+ * version with text converted to curves, the wordmark falls back to
+ * Archivo Black on devices without Arial Black (Android/Linux).
+ */
+import site from '../content/site.json';
+
+interface Props {
+  variant?: 'onLight' | 'onBrand';
+  class?: string;
+  title?: string;
+}
+const { variant = 'onLight', class: className = '', title = site.brandName } = Astro.props;
+---
+<svg
+  class:list={['logo', `logo--${variant}`, className]}
+  viewBox="0 0 650 178"
+  role="img"
+  aria-label={title}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g transform="matrix(1.1641,0,0,1.1641,-91.757,-69.384)">
+    <g transform="translate(3,9)">
+      <rect class="logo__bar logo__bar--1" x="86" y="190" width="531" height="17" transform="matrix(0.40678,0,0,0.588235,51.016949,78.235294)" />
+      <rect class="logo__bar logo__bar--2" x="86" y="190" width="531" height="17" transform="matrix(0.173258,0,0,0.588235,298.099812,78.235294)" />
+      <rect class="logo__bar logo__bar--3" x="86" y="190" width="531" height="17" transform="matrix(0.082863,0,0,0.588235,408.873823,77.235294)" />
+    </g>
+    <g transform="translate(17,-18)">
+      <g transform="matrix(1,0,-0.176327,1,31.738857,0)">
+        <text class="logo__text" x="59" y="180" font-size="136.813" letter-spacing="-13.68">PRES<tspan letter-spacing="-18.36">T</tspan><tspan letter-spacing="4.68">O</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .logo {
+    height: auto;
+  }
+  .logo__text {
+    font-family: var(--font-logo);
+    font-weight: 900;
+  }
+  .logo--onBrand .logo__text { fill: var(--c-logo-light); }
+  .logo--onBrand .logo__bar--1 { fill: var(--c-logo-light); }
+  .logo--onBrand .logo__bar--2 { fill: var(--c-logo-mid); }
+  .logo--onBrand .logo__bar--3 { fill: var(--c-logo-strong); }
+
+  .logo--onLight .logo__text { fill: var(--c-ink); }
+  .logo--onLight .logo__bar--1 { fill: var(--c-brand); }
+  .logo--onLight .logo__bar--2 { fill: var(--c-brand); opacity: 0.7; }
+  .logo--onLight .logo__bar--3 { fill: var(--c-brand); opacity: 0.45; }
+</style>

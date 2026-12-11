@@ -1,0 +1,246 @@
+---
+import home from '../content/home.json';
+import survey from '../content/survey.json';
+import site from '../content/site.json';
+const { waitlist } = home;
+---
+<section class="waitlist section" id="waitlist" aria-labelledby="waitlist-title">
+  <div class="container waitlist__inner">
+    <div class="waitlist__head" data-reveal>
+      <h2 id="waitlist-title">{waitlist.title}</h2>
+      <p class="lead">{waitlist.lead}</p>
+    </div>
+
+    <form
+      class="waitlist__form"
+      method="post"
+      action="/api/waitlist"
+      data-waitlist
+      data-success={waitlist.success}
+      data-error={waitlist.error}
+      data-reveal
+      style="--reveal-delay:120ms"
+    >
+      <div class="field">
+        <label for="wl-email">E-mail</label>
+        <input id="wl-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="vas@email.cz" />
+      </div>
+
+      <!-- honeypot: humans never see or fill this -->
+      <div class="hp" aria-hidden="true">
+        <label for="wl-company">Firma</label>
+        <input id="wl-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <fieldset class="survey">
+        <legend>{survey.intro}</legend>
+        {survey.questions.map((q) => (
+          <fieldset class="question">
+            <legend>{q.label}</legend>
+            <div class="chips">
+              {q.options.map((o) => (
+                <label class="chip">
+                  <input type={q.multiple ? 'checkbox' : 'radio'} name={q.id} value={o.value} />
+                  <span>{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </fieldset>
+
+      <label class="consent">
+        <input type="checkbox" name="consent_notify" value="yes" required />
+        <span>{survey.consentNotify}</span>
+      </label>
+      <label class="consent">
+        <input type="checkbox" name="consent_newsletter" value="yes" />
+        <span>{survey.consentNewsletter}</span>
+      </label>
+
+      <p class="privacy">
+        Souhlas můžete kdykoli odvolat. Jak s údaji nakládáme, popisují
+        <a href="/ochrana-osobnich-udaju/">zásady ochrany osobních údajů</a>.
+      </p>
+
+      <button class="btn waitlist__submit" type="submit">{waitlist.submit}</button>
+      <p class="waitlist__status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-waitlist]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.waitlist__status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const startedAt = Date.now();
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const payload: Record<string, unknown> = { elapsed: Date.now() - startedAt };
+      for (const key of new Set(data.keys())) {
+        const values = data.getAll(key).map(String);
+        payload[key] = values.length > 1 ? values : values[0];
+      }
+      button.disabled = true;
+      status.textContent = '';
+      status.dataset.state = '';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || 'error');
+        form.reset();
+        form.classList.add('is-done');
+        status.dataset.state = 'ok';
+        status.textContent = form.dataset.success ?? '';
+      } catch (err) {
+        status.dataset.state = 'error';
+        const msg = err instanceof Error && err.message !== 'error' ? err.message : '';
+        status.textContent = msg || form.dataset.error || '';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .waitlist {
+    background: var(--c-brand);
+  }
+  .waitlist__inner {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .waitlist .lead {
+    color: var(--c-ink);
+  }
+  .waitlist__form {
+    background: var(--c-background);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--c-brand-deep) 70%, transparent);
+  }
+  .field label {
+    display: block;
+    font-weight: 650;
+    margin-bottom: 0.4rem;
+  }
+  .field input {
+    width: 100%;
+    font: inherit;
+    padding: 0.9rem 1rem;
+    border: 2px solid var(--c-line);
+    border-radius: 14px;
+    background: var(--c-surface);
+    color: var(--c-ink);
+  }
+  .field input:focus {
+    outline: none;
+    border-color: var(--c-brand-deep);
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .survey {
+    margin-top: 1.75rem;
+  }
+  .survey > legend {
+    font-size: 0.9rem;
+    color: var(--c-ink-soft);
+    margin-bottom: 0.25rem;
+  }
+  .question {
+    margin-top: 1rem;
+  }
+  .question legend {
+    font-weight: 650;
+    margin-bottom: 0.5rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chip span {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    border: 2px solid var(--c-line);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+  .chip input:checked + span {
+    background: var(--c-ink);
+    border-color: var(--c-ink);
+    color: #fff;
+  }
+  .chip input:focus-visible + span {
+    outline: 3px solid var(--c-brand-deep);
+    outline-offset: 2px;
+  }
+  .consent {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    margin-top: 1.1rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .consent input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.2rem;
+    flex: none;
+    accent-color: var(--c-brand-deep);
+  }
+  .privacy {
+    font-size: 0.85rem;
+    color: var(--c-ink-soft);
+    margin: 1rem 0 1.5rem;
+  }
+  .waitlist__submit {
+    width: 100%;
+  }
+  .waitlist__status {
+    margin: 1rem 0 0;
+    font-weight: 600;
+    min-height: 1.6em;
+  }
+  .waitlist__status[data-state='ok'] {
+    color: var(--c-brand-deep);
+  }
+  .waitlist__status[data-state='error'] {
+    color: #b42318;
+  }
+  @media (max-width: 820px) {
+    .waitlist__inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

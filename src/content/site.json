@@ -1,0 +1,15 @@
+{
+  "brandName": "PRESTO",
+  "siteUrl": "https://presto-energy.netlify.app",
+  "defaultTitle": "PRESTO – energetické papírky s kofeinem",
+  "defaultDescription": "Orálně rozpustné papírky s kofeinem, L-theaninem a vitaminem B12. Zapište se na waitlist a dozvíte se první, až budou k dostání.",
+  "locale": "cs",
+  "operator": {
+    "name": "[DOPLNIT: jméno a příjmení]",
+    "ico": "[DOPLNIT: IČO]",
+    "address": "[DOPLNIT: adresa sídla / místa podnikání]",
+    "email": "[DOPLNIT: kontaktní e-mail]",
+    "phone": ""
+  },
+  "footerNote": "Doplněk stravy. Doplněk stravy není náhradou pestré a vyvážené stravy."
+}

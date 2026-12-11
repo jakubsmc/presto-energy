@@ -1,0 +1,200 @@
+# Sveltia CMS configuration – the /admin editing interface.
+# Every save creates a commit in GitHub; Netlify then rebuilds the site (~1 min).
+
+backend:
+  name: github
+  repo: jakubsmc/presto-energy
+  branch: main
+  commit_messages:
+    update: "content: update {{slug}}"
+
+site_url: https://presto-energy.netlify.app
+locale: cs
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: pages
+    label: Texty webu
+    files:
+      - name: home
+        label: Úvodní stránka
+        file: src/content/home.json
+        fields:
+          - label: Úvod (hero)
+            name: hero
+            widget: object
+            fields:
+              - { label: Nadpisek, name: eyebrow, widget: string }
+              - { label: Hlavní nadpis, name: title, widget: string }
+              - { label: Podnadpis, name: lead, widget: text, hint: "Pozor na zdravotní tvrzení – jen povolená (B12)." }
+              - { label: Text tlačítka, name: cta, widget: string }
+          - { label: Velký citát (rozsvěcí se při scrollu), name: statement, widget: string }
+          - label: Výhody
+            name: features
+            widget: object
+            fields:
+              - { label: Nadpis, name: title, widget: string }
+              - label: Položky
+                name: items
+                widget: list
+                fields:
+                  - { label: Nadpis, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+          - label: Jak na to
+            name: steps
+            widget: object
+            fields:
+              - { label: Nadpis, name: title, widget: string }
+              - label: Kroky
+                name: items
+                widget: list
+                fields:
+                  - { label: Nadpis, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+          - label: Sekce složení
+            name: composition
+            widget: object
+            fields:
+              - { label: Nadpis, name: title, widget: string }
+              - { label: Poznámka, name: note, widget: text }
+          - label: Waitlist
+            name: waitlist
+            widget: object
+            fields:
+              - { label: Nadpis, name: title, widget: string }
+              - { label: Text, name: lead, widget: text }
+              - { label: Text tlačítka, name: submit, widget: string }
+              - { label: Zpráva po odeslání, name: success, widget: text }
+              - { label: Chybová zpráva, name: error, widget: text }
+          - label: FAQ sekce
+            name: faq
+            widget: object
+            fields:
+              - { label: Nadpis, name: title, widget: string }
+
+      - name: faq
+        label: Časté otázky (FAQ)
+        file: src/content/faq.json
+        fields:
+          - label: Otázky
+            name: items
+            widget: list
+            summary: "{{fields.question}}"
+            fields:
+              - { label: Otázka, name: question, widget: string }
+              - { label: Odpověď, name: answer, widget: text }
+
+      - name: survey
+        label: Dotazník a souhlasy
+        file: src/content/survey.json
+        fields:
+          - { label: Úvodní text dotazníku, name: intro, widget: string }
+          - { label: Souhlas – informace o dostupnosti (povinný), name: consentNotify, widget: text, hint: "Změna znění = nová verze souhlasu. Ukládá se ke každému zápisu." }
+          - { label: Souhlas – další novinky (nepovinný), name: consentNewsletter, widget: text }
+          - label: Otázky
+            name: questions
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: ID (neměnit u existující otázky), name: id, widget: string, pattern: ['^[a-z_]+$', 'Jen malá písmena a podtržítko'] }
+              - { label: Otázka, name: label, widget: string }
+              - { label: Více odpovědí, name: multiple, widget: boolean, default: false }
+              - label: Možnosti
+                name: options
+                widget: list
+                fields:
+                  - { label: Hodnota (ukládá se, neměnit), name: value, widget: string, pattern: ['^[a-z_]+$', 'Jen malá písmena a podtržítko'] }
+                  - { label: Text, name: label, widget: string }
+
+  - name: product
+    label: Produkt
+    files:
+      - name: product
+        label: Složení, dávkování, varování
+        file: src/content/product.json
+        fields:
+          - { label: Název produktu, name: name, widget: string }
+          - { label: Příchuť, name: flavour, widget: string }
+          - { label: Počet kusů v balení, name: packSize, widget: number, value_type: int }
+          - { label: Dávka (popisek), name: servingLabel, widget: string }
+          - label: Účinné látky v 1 dávce
+            name: composition
+            widget: list
+            summary: "{{fields.name}}: {{fields.amount}} {{fields.unit}}"
+            fields:
+              - { label: Látka, name: name, widget: string }
+              - { label: Množství, name: amount, widget: string }
+              - { label: Jednotka, name: unit, widget: select, options: ["mg", "µg", "g"] }
+              - { label: "% RHP (u vitaminů povinné)", name: nrv, widget: string, required: false }
+          - { label: Vysvětlivka RHP, name: nrvFootnote, widget: string }
+          - { label: Úplné složení, name: ingredients, widget: text }
+          - { label: Doporučené dávkování, name: dosage, widget: text }
+          - { label: Zdravotní tvrzení (jen povolené!), name: healthClaim, widget: text, hint: "Povolená tvrzení: EU registr zdravotních tvrzení. Tvrzení o kofeinu povolena NEJSOU." }
+          - { label: Varování, name: warnings, widget: list, field: { label: Varování, name: text, widget: string } }
+
+  - name: settings
+    label: Nastavení
+    files:
+      - name: site
+        label: Web a provozovatel
+        file: src/content/site.json
+        fields:
+          - { label: Název značky, name: brandName, widget: string }
+          - { label: Adresa webu, name: siteUrl, widget: string }
+          - { label: Titulek pro vyhledávače, name: defaultTitle, widget: string }
+          - { label: Popis pro vyhledávače, name: defaultDescription, widget: text }
+          - { label: Jazyk, name: locale, widget: hidden }
+          - label: Provozovatel (povinné údaje)
+            name: operator
+            widget: object
+            fields:
+              - { label: Jméno a příjmení, name: name, widget: string }
+              - { label: IČO, name: ico, widget: string }
+              - { label: Adresa, name: address, widget: string }
+              - { label: E-mail, name: email, widget: string }
+              - { label: Telefon, name: phone, widget: string, required: false }
+          - { label: Poznámka v patičce, name: footerNote, widget: text }
+
+      - name: theme
+        label: Barvy a písma
+        file: src/content/theme.json
+        fields:
+          - label: Barvy
+            name: colors
+            widget: object
+            fields:
+              - { label: Hlavní mátová, name: brand, widget: color }
+              - { label: Tmavší mátová (odkazy, akcenty), name: brandDeep, widget: color }
+              - { label: Světlá mátová (pozadí), name: brandSoft, widget: color }
+              - { label: Logo – světlá, name: logoLight, widget: color }
+              - { label: Logo – střední, name: logoMid, widget: color }
+              - { label: Logo – výrazná, name: logoStrong, widget: color }
+              - { label: Akcent (žlutý paprsek), name: accent, widget: color }
+              - { label: Text, name: ink, widget: color }
+              - { label: Text – sekundární, name: inkSoft, widget: color }
+              - { label: Pozadí, name: background, widget: color }
+              - { label: Plochy, name: surface, widget: color }
+              - { label: Linky, name: line, widget: color }
+          - label: Písma
+            name: fonts
+            widget: object
+            fields:
+              - { label: Nadpisy, name: display, widget: string }
+              - { label: Text, name: body, widget: string }
+              - { label: Logo, name: logo, widget: string }
+          - { label: Zaoblení rohů, name: radius, widget: string }
+
+  - name: legal
+    label: Právní dokumenty
+    folder: src/content/legal
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: title
+    fields:
+      - { label: Název, name: title, widget: string }
+      - { label: Popis, name: description, widget: string }
+      - { label: Platné od, name: updated, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { label: Text, name: body, widget: markdown, hint: "Údaje provozovatele vkládejte jako {{operator.name}}, {{operator.ico}}, {{operator.address}}, {{operator.email}}." }

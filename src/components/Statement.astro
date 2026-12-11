@@ -1,0 +1,32 @@
+---
+import home from '../content/home.json';
+---
+<section class="statement section">
+  <div class="container">
+    <p class="statement__text" data-words>{home.statement}</p>
+  </div>
+</section>
+
+<style>
+  .statement {
+    padding-block: clamp(6rem, 18vw, 14rem);
+  }
+  .statement__text {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6.4vw, 5.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
+    margin: 0;
+  }
+  .statement__text :global(.word) {
+    color: var(--c-line);
+    transition: color 0.35s ease;
+  }
+  .statement__text :global(.word.on) {
+    color: var(--c-ink);
+  }
+  .statement__text :global(.word.on:nth-last-child(-n + 3)) {
+    color: var(--c-brand-deep);
+  }
+</style>

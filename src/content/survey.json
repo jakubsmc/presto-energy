@@ -1,0 +1,28 @@
+{
+  "intro": "Dvě rychlé otázky (nepovinné) – pomůžou nám PRESTO vyladit.",
+  "consentNotify": "Souhlasím, aby mě PRESTO informovalo e-mailem, jakmile bude produkt dostupný.",
+  "consentNewsletter": "Chci dostávat i další novinky o PRESTO (nepovinné).",
+  "questions": [
+    {
+      "id": "caffeine_frequency",
+      "label": "Jak často užíváte kofeinové produkty?",
+      "multiple": false,
+      "options": [
+        { "value": "daily", "label": "Denně" },
+        { "value": "weekly", "label": "Párkrát týdně" },
+        { "value": "rarely", "label": "Minimálně" }
+      ]
+    },
+    {
+      "id": "use_cases",
+      "label": "Kdy byste PRESTO použil(a)?",
+      "multiple": true,
+      "options": [
+        { "value": "work_study", "label": "Práce nebo studium" },
+        { "value": "sport", "label": "Sport" },
+        { "value": "travel_driving", "label": "Cestování nebo řízení" },
+        { "value": "morning", "label": "Ráno místo kávy" }
+      ]
+    }
+  ]
+}
