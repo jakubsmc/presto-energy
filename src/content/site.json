@@ -5,10 +5,10 @@
   "defaultDescription": "Orálně rozpustné papírky s kofeinem, L-theaninem a vitaminem B12. Zapište se na waitlist a dozvíte se první, až budou k dostání.",
   "locale": "cs",
   "operator": {
-    "name": "[DOPLNIT: jméno a příjmení]",
-    "ico": "[DOPLNIT: IČO]",
-    "address": "[DOPLNIT: adresa sídla / místa podnikání]",
-    "email": "[DOPLNIT: kontaktní e-mail]",
+    "name": "Jakub Cigr",
+    "ico": "08858802",
+    "address": "Prostějov",
+    "email": "jakub.cigr@seznam.cz",
     "phone": ""
   },
   "footerNote": "Doplněk stravy. Doplněk stravy není náhradou pestré a vyvážené stravy."
