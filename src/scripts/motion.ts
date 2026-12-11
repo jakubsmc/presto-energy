@@ -48,6 +48,32 @@ if (reduceMotion) {
   );
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
+  // ---------- count-up numbers ----------
+  const nf = new Intl.NumberFormat(root.lang || 'cs');
+  const countIo = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        countIo.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        const target = Number(el.dataset.count);
+        if (!Number.isFinite(target)) continue;
+        const duration = 1400;
+        const start = performance.now();
+        const step = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = nf.format(Math.round(target * eased));
+          if (t < 1) requestAnimationFrame(step);
+        };
+        el.textContent = nf.format(0);
+        requestAnimationFrame(step);
+      }
+    },
+    { threshold: 0.6 },
+  );
+  document.querySelectorAll('[data-count]').forEach((el) => countIo.observe(el));
+
   // ---------- scrub + words ----------
   const scrubs = Array.from(document.querySelectorAll<HTMLElement>('[data-scrub]'));
   const clamp = (v: number) => Math.min(1, Math.max(0, v));

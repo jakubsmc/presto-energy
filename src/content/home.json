@@ -3,23 +3,42 @@
     "eyebrow": "Brzy v prodeji",
     "title": "Energie, která se vejde do peněženky.",
     "lead": "Orálně rozpustný papírek s kofeinem, L‑theaninem a vitaminem B12, který přispívá ke snížení míry únavy a vyčerpání.",
-    "cta": "Chci vědět první"
+    "cta": "Chci vědět první",
+    "caption": "30 papírků. Jedna tenká krabička."
   },
   "statement": "Žádná voda. Žádný kelímek. Jen papírek na jazyk.",
   "features": {
     "title": "Malý formát. Velký rozdíl.",
     "items": [
-      { "title": "Bez vody", "text": "Papírek položíte na jazyk a necháte rozpustit. Nic víc." },
-      { "title": "Do kapsy", "text": "30 papírků v tenké krabičce. Do peněženky, batohu i saka." },
-      { "title": "Svěží máta", "text": "Příchuť Spearmint – čistá, svěží máta." }
+      {
+        "title": "Bez vody",
+        "text": "Papírek položíte na jazyk a necháte rozpustit. Nic víc."
+      },
+      {
+        "title": "Do kapsy",
+        "text": "30 papírků v tenké krabičce. Do peněženky, batohu i saka."
+      },
+      {
+        "title": "Svěží máta",
+        "text": "Příchuť Spearmint – čistá, svěží máta."
+      }
     ]
   },
   "steps": {
     "title": "Jak na to",
     "items": [
-      { "title": "Vyndejte", "text": "Vytáhněte jeden papírek z krabičky." },
-      { "title": "Položte", "text": "Položte ho na jazyk." },
-      { "title": "Nechte rozpustit", "text": "Za chvíli je pryč. Bez zapíjení." }
+      {
+        "title": "Vyndejte",
+        "text": "Vytáhněte jeden papírek z krabičky."
+      },
+      {
+        "title": "Položte",
+        "text": "Položte ho na jazyk."
+      },
+      {
+        "title": "Nechte rozpustit",
+        "text": "Za chvíli je pryč. Bez zapíjení."
+      }
     ]
   },
   "composition": {

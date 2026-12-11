@@ -5,7 +5,7 @@ const { features } = home;
 <section class="features section" aria-labelledby="features-title">
   <div class="container">
     <h2 id="features-title" data-reveal>{features.title}</h2>
-    <ul class="features__grid" role="list">
+    <ul class="features__grid" role="list" aria-label="Výhody (na mobilu posuňte do strany)">
       {features.items.map((item, i) => (
         <li class="card" data-reveal style={`--reveal-delay:${i * 120}ms`}>
           <span class="card__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -57,12 +57,46 @@ const { features } = home;
     color: var(--c-ink-soft);
     margin: 0;
   }
+  /* Mobile: swipeable cards with snap + progress dots */
   @media (max-width: 820px) {
+    .features h2 {
+      margin-bottom: 2rem;
+    }
     .features__grid {
-      grid-template-columns: 1fr;
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      /* bleed to screen edges, keep first card aligned with text */
+      margin-inline: -1.25rem;
+      padding: 0.5rem 1.25rem 1.5rem;
+      scroll-padding-inline: 1.25rem;
+    }
+    .features__grid::-webkit-scrollbar {
+      display: none;
     }
     .card {
-      min-height: 0;
+      flex: 0 0 78%;
+      min-height: 300px;
+      scroll-snap-align: start;
+    }
+    .card:nth-child(2) {
+      background: var(--c-brand);
+    }
+    .card:nth-child(2) .card__num {
+      color: var(--c-background);
+    }
+    .card:nth-child(2) p {
+      color: var(--c-ink);
+    }
+    .card:nth-child(3) {
+      background: var(--c-ink);
+      color: #fff;
+    }
+    .card:nth-child(3) p {
+      color: #c9dcd7;
     }
   }
 </style>

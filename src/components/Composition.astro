@@ -34,7 +34,9 @@ const fmt = (v: string) => {
           {product.composition.map((row) => (
             <tr>
               <th scope="row">{row.name}</th>
-              <td>{/^\d+$/.test(String(row.amount)) ? new Intl.NumberFormat('cs-CZ').format(Number(row.amount)) : row.amount} {row.unit}</td>
+              <td>{/^\d+$/.test(String(row.amount))
+                ? <span data-count={row.amount}>{new Intl.NumberFormat('cs-CZ').format(Number(row.amount))}</span>
+                : row.amount} {row.unit}</td>
               {hasNrv && <td>{fmt(row.nrv) || '–'}</td>}
             </tr>
           ))}
@@ -95,6 +97,14 @@ const fmt = (v: string) => {
     letter-spacing: 0.08em;
     color: var(--c-ink-soft);
     border-bottom: 2px solid var(--c-brand);
+  }
+  thead th:not(:first-child) {
+    text-align: right;
+  }
+  td,
+  thead th:not(:first-child) {
+    padding-left: 0.9rem;
+    white-space: nowrap;
   }
   td {
     text-align: right;
