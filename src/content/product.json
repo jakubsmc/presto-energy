@@ -4,16 +4,31 @@
   "packSize": 30,
   "servingLabel": "1 papírek",
   "composition": [
-    { "name": "Kofein (extrakt z kávových zrn)", "amount": "[DOPLNIT]", "unit": "mg", "nrv": "" },
-    { "name": "L-theanin", "amount": "[DOPLNIT]", "unit": "mg", "nrv": "" },
-    { "name": "Vitamin B12", "amount": "[DOPLNIT]", "unit": "µg", "nrv": "[DOPLNIT] %" }
+    {
+      "name": "Kofein (extrakt z kávových zrn)",
+      "amount": "80",
+      "unit": "mg",
+      "nrv": ""
+    },
+    {
+      "name": "L-theanin",
+      "amount": "50",
+      "unit": "mg",
+      "nrv": ""
+    },
+    {
+      "name": "Vitamin B12",
+      "amount": "1000",
+      "unit": "µg",
+      "nrv": "40000"
+    }
   ],
   "nrvFootnote": "RHP = referenční hodnota příjmu",
   "ingredients": "[DOPLNIT: úplné složení v sestupném pořadí podle hmotnosti, včetně funkcí přídatných látek a zvýrazněných alergenů]",
   "dosage": "1 papírek denně. Položte na jazyk a nechte rozpustit.",
   "healthClaim": "Vitamin B12 přispívá ke snížení míry únavy a vyčerpání.",
   "warnings": [
-    "Obsahuje kofein ([DOPLNIT] mg / papírek). Nevhodné pro děti a těhotné ženy.",
+    "Obsahuje kofein 80 mg / papírek). Nevhodné pro děti a těhotné ženy.",
     "Nevhodné pro kojící ženy a osoby citlivé na kofein.",
     "Nepřekračujte doporučenou denní dávku.",
     "Doplněk stravy není náhradou pestré a vyvážené stravy.",
