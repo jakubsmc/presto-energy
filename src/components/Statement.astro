@@ -19,14 +19,48 @@ import home from '../content/home.json';
     max-width: 16ch;
     margin: 0;
   }
+  /* Words are split by motion.ts (each gets --i and --n). Only opacity animates. */
   .statement__text :global(.word) {
-    color: var(--c-line);
-    transition: color 0.35s ease;
+    display: inline-block;
+    opacity: 0.16;
   }
-  .statement__text :global(.word.on) {
-    color: var(--c-ink);
-  }
-  .statement__text :global(.word.on:nth-last-child(-n + 3)) {
+  .statement__text :global(.word:nth-last-child(-n + 3)) {
     color: var(--c-brand-deep);
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .statement__text {
+        view-timeline: --statement block;
+      }
+      .statement__text :global(.word) {
+        /* longhands on purpose: the minifier would fold a shorthand + timeline into an invalid declaration */
+        animation-name: word-on;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: --statement;
+        animation-range:
+          cover calc(25% + var(--i) / var(--n) * 30%)
+          cover calc(30% + var(--i) / var(--n) * 30%);
+      }
+    }
+  }
+  @supports not (animation-timeline: view()) {
+    .statement__text :global(.word) {
+      transition: opacity 0.35s ease;
+    }
+    .statement__text :global(.word.on) {
+      opacity: 1;
+    }
+  }
+  @keyframes word-on {
+    from { opacity: 0.16; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .statement__text :global(.word) {
+      opacity: 1;
+    }
   }
 </style>

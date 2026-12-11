@@ -1,40 +1,43 @@
 /**
- * Lightweight scroll motion (no libraries).
+ * Scroll motion.
  *
- *  [data-reveal]  – fades/slides in once it enters the viewport.
- *  [data-scrub]   – tall container with a sticky child; gets CSS var --p (0→1)
- *                   as the user scrolls through it. CSS decides what --p does.
- *  [data-words]   – text whose words light up one by one while scrolling.
+ * Modern browsers (Chrome/Edge 115+, Safari 26+): scroll-linked motion is pure
+ * CSS (animation-timeline), runs in sync with scrolling on the compositor and
+ * needs no JS per frame. This script then only:
+ *   - splits [data-words] into word spans (once),
+ *   - reveals [data-reveal] elements when they enter the viewport,
+ *   - counts up [data-count] numbers.
  *
- * Everything degrades gracefully: without JS or with reduced motion the page is
- * fully readable and static.
+ * Older browsers: a rAF-throttled fallback sets --p on [data-scrub] and lights
+ * words in [data-words]. It only writes one CSS variable / class per frame.
  */
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nativeScrollTimeline = CSS.supports('animation-timeline: view()');
 
-// ---------- words: split text into spans ----------
+// ---------- split words (once) ----------
 const wordBlocks = Array.from(document.querySelectorAll<HTMLElement>('[data-words]'));
 for (const el of wordBlocks) {
   const words = (el.textContent ?? '').trim().split(/\s+/);
   el.setAttribute('aria-label', words.join(' '));
   el.textContent = '';
+  el.style.setProperty('--n', String(words.length));
   words.forEach((w, i) => {
     const span = document.createElement('span');
     span.className = 'word';
     span.setAttribute('aria-hidden', 'true');
+    span.style.setProperty('--i', String(i));
     span.textContent = w;
     el.append(span);
     if (i < words.length - 1) el.append(' ');
   });
 }
 
-if (reduceMotion) {
-  wordBlocks.forEach((el) => el.querySelectorAll('.word').forEach((w) => w.classList.add('on')));
-} else {
+if (!reduceMotion) {
   root.classList.add('js');
 
-  // ---------- reveal ----------
+  // ---------- reveal on enter ----------
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
@@ -62,8 +65,7 @@ if (reduceMotion) {
         const start = performance.now();
         const step = (now: number) => {
           const t = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          el.textContent = nf.format(Math.round(target * eased));
+          el.textContent = nf.format(Math.round(target * (1 - Math.pow(1 - t, 3))));
           if (t < 1) requestAnimationFrame(step);
         };
         el.textContent = nf.format(0);
@@ -74,40 +76,38 @@ if (reduceMotion) {
   );
   document.querySelectorAll('[data-count]').forEach((el) => countIo.observe(el));
 
-  // ---------- scrub + words ----------
-  const scrubs = Array.from(document.querySelectorAll<HTMLElement>('[data-scrub]'));
-  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  // ---------- fallback for browsers without scroll-driven animations ----------
+  if (!nativeScrollTimeline) {
+    const scrubs = Array.from(document.querySelectorAll<HTMLElement>('[data-scrub]'));
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    let ticking = false;
 
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const vh = window.innerHeight;
-
-    for (const el of scrubs) {
-      const r = el.getBoundingClientRect();
-      const range = r.height - vh;
-      const p = range > 0 ? clamp(-r.top / range) : clamp((vh - r.top) / (vh + r.height));
-      el.style.setProperty('--p', p.toFixed(4));
-    }
-
-    for (const el of wordBlocks) {
-      const r = el.getBoundingClientRect();
-      // fully lit when the block's centre reaches ~40 % of viewport height
-      const p = clamp((vh * 0.9 - r.top) / (vh * 0.9 - vh * 0.4 + r.height * 0.5));
-      const words = el.querySelectorAll('.word');
-      const lit = Math.round(p * words.length);
-      words.forEach((w, i) => w.classList.toggle('on', i < lit));
-    }
-  };
-
-  const onScroll = () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      for (const el of scrubs) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        const range = r.height - vh;
+        el.style.setProperty('--p', (range > 0 ? clamp(-r.top / range) : 0).toFixed(4));
+      }
+      for (const el of wordBlocks) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        const p = clamp((vh * 0.9 - r.top) / (vh * 0.5 + r.height * 0.5));
+        const words = el.querySelectorAll('.word');
+        const lit = Math.round(p * words.length);
+        words.forEach((w, i) => w.classList.toggle('on', i < lit));
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
 }
