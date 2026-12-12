@@ -62,9 +62,9 @@ collections:
             name: panels
             widget: list
             fields:
-              - { label: Nadpisek, name: eyebrow, widget: string }
+              - { label: Nadpisek (nepovinný), name: eyebrow, widget: string, required: false }
               - { label: Nadpis, name: title, widget: string }
-              - { label: Text, name: text, widget: text }
+              - { label: Text (nový řádek = Enter), name: text, widget: text }
               - { label: Barva pozadí, name: tone, widget: select, options: [{ label: Bílá, value: white }, { label: Světle mátová, value: soft }, { label: Mátová, value: brand }] }
               - { label: Náklon krabičky (°), name: tilt, widget: string }
           - label: Jak na to

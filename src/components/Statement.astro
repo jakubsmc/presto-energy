@@ -1,9 +1,23 @@
 ---
 import home from '../content/home.json';
+// Words are split at build time. The last three get a marker in the box green.
+const words = String(home.statement ?? '').trim().split(/\s+/).filter(Boolean);
+const cut = Math.max(0, words.length - 3);
+const head = words.slice(0, cut);
+const tail = words.slice(cut);
 ---
 <section class="statement section">
   <div class="container">
-    <p class="statement__text" data-words>{home.statement}</p>
+    <p class="statement__text" data-reveal>
+      {head.map((w, i) => (
+        <><span class="w"><span style={`--i:${i}`}>{w}</span></span>{' '}</>
+      ))}
+      <span class="hl" style={`--i:${words.length}`}>
+        {tail.map((w, k) => (
+          <><span class="w"><span style={`--i:${cut + k}`}>{w}</span></span>{k < tail.length - 1 ? ' ' : ''}</>
+        ))}
+      </span>
+    </p>
   </div>
 </section>
 
@@ -14,60 +28,52 @@ import home from '../content/home.json';
   .statement__text {
     font-family: var(--font-display);
     font-size: clamp(2.4rem, 7vw, 6rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
     font-weight: 750;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
     max-width: 14ch;
     margin: 0;
   }
-  /* Words are split by motion.ts (each gets --i and --n). Only opacity animates. */
-  .statement__text :global(.word) {
+  .w {
     display: inline-block;
-    opacity: 0.16;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
   }
-  /* last words get a marker stroke in the exact box green (text stays dark for contrast) */
-  .statement__text :global(.word:nth-last-child(-n + 3)) {
-    background: linear-gradient(transparent 56%, var(--c-brand) 56%, var(--c-brand) 90%, transparent 90%);
-    padding-inline: 0.04em;
+  .w > span {
+    display: inline-block;
   }
-  .statement__text :global(.word:nth-last-child(-n + 3):not(:last-child)) {
-    padding-right: 0.3em;
-    margin-right: -0.26em;
+  /* marker stroke in the exact box green; text stays dark for contrast */
+  .hl {
+    background-image: linear-gradient(var(--c-brand), var(--c-brand));
+    background-repeat: no-repeat;
+    background-position: 0 82%;
+    background-size: 100% 0.34em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .statement__text {
-        view-timeline: --statement block;
-      }
-      .statement__text :global(.word) {
-        /* longhands on purpose: the minifier would fold a shorthand + timeline into an invalid declaration */
-        animation-name: word-on;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-duration: auto;
-        animation-timeline: --statement;
-        animation-range:
-          cover calc(25% + var(--i) / var(--n) * 30%)
-          cover calc(30% + var(--i) / var(--n) * 30%);
-      }
-    }
+  /* one clean reveal when it comes into view: words rise out of a mask, then the marker draws */
+  :global(.js) .statement__text[data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
-  @supports not (animation-timeline: view()) {
-    .statement__text :global(.word) {
-      transition: opacity 0.35s ease;
-    }
-    .statement__text :global(.word.on) {
-      opacity: 1;
-    }
+  :global(.js) .statement__text .w > span {
+    transform: translateY(110%);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i) * 70ms);
   }
-  @keyframes word-on {
-    from { opacity: 0.16; }
-    to { opacity: 1; }
+  :global(.js) .statement__text .hl {
+    background-size: 0% 0.34em;
+    transition: background-size 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: calc(var(--i) * 70ms + 300ms);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .statement__text :global(.word) {
-      opacity: 1;
-    }
+  :global(.js) .statement__text:global(.is-visible) .w > span {
+    transform: none;
+  }
+  :global(.js) .statement__text:global(.is-visible) .hl {
+    background-size: 100% 0.34em;
   }
 </style>

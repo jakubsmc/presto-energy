@@ -36,7 +36,7 @@ const row = Array.from({ length: 6 }, () => title);
 <style>
   .edition {
     position: relative;
-    height: 260vh;
+    height: 190vh;
     background: var(--c-night);
     color: #fff;
   }
@@ -181,23 +181,22 @@ const row = Array.from({ length: 6 }, () => title);
     to { transform: translateX(0); }
   }
   @keyframes marquee-dim {
-    0%, 40% { opacity: 1; transform: translateY(-16vh); }
-    75%, 100% { opacity: 0.55; transform: none; }
+    0%, 10% { opacity: 1; transform: translateY(-16vh); }
+    40%, 100% { opacity: 0.55; transform: none; }
   }
   @keyframes product-swing {
     0% { transform: translateY(70vh) rotate(-22deg) scale(0.8); }
-    45% { transform: translateY(-20vh) rotate(0deg) scale(1.15); }
-    65% { transform: translateY(-20vh) rotate(0deg) scale(1.15); }
-    100% { transform: none; }
+    55% { transform: translateY(-3vh) rotate(2deg) scale(1.03); }
+    75%, 100% { transform: none; }
   }
   @keyframes head-in {
-    0%, 45% { opacity: 0; transform: translateY(40px); }
-    75%, 100% { opacity: 1; transform: none; }
+    0%, 15% { opacity: 0; transform: translateY(40px); }
+    40%, 100% { opacity: 1; transform: none; }
   }
 
   @media (max-width: 820px) {
     .edition {
-      height: 240vh;
+      height: 180vh;
     }
     .edition__marquee {
       bottom: 22%;
