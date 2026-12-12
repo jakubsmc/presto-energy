@@ -37,7 +37,6 @@ collections:
               - { label: Podnadpis, name: lead, widget: text, hint: "Pozor na zdravotní tvrzení – jen povolená (B12)." }
               - { label: Text tlačítka, name: cta, widget: string }
               - { label: Popisek u krabičky (objeví se při scrollu), name: caption, widget: string }
-          - { label: Velký citát (rozsvěcí se při scrollu), name: statement, widget: string }
           - label: Výhody
             name: features
             widget: object
