@@ -21,8 +21,9 @@ const year = new Date().getFullYear();
 
 <style>
   .footer {
-    background: var(--c-ink);
-    color: #d6e6e2;
+    background: color-mix(in srgb, var(--c-background) 80%, #000);
+    border-top: 1px solid var(--c-line);
+    color: var(--c-ink-soft);
     padding-block: 4rem 2.5rem;
     font-size: 0.92rem;
   }
@@ -47,7 +48,7 @@ const year = new Date().getFullYear();
     gap: 0.6rem;
   }
   .footer__nav a {
-    color: #fff;
+    color: var(--c-ink);
   }
   .footer__nav .footer__admin {
     color: inherit;

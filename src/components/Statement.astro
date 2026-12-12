@@ -13,10 +13,12 @@ import home from '../content/home.json';
   }
   .statement__text {
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 6.4vw, 5.25rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    max-width: 16ch;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: clamp(3rem, 9.5vw, 8.5rem);
+    line-height: 0.9;
+    max-width: 14ch;
     margin: 0;
   }
   /* Words are split by motion.ts (each gets --i and --n). Only opacity animates. */
@@ -25,7 +27,7 @@ import home from '../content/home.json';
     opacity: 0.16;
   }
   .statement__text :global(.word:nth-last-child(-n + 3)) {
-    color: var(--c-brand-deep);
+    color: var(--c-brand);
   }
 
   @supports (animation-timeline: view()) {

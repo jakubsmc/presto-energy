@@ -54,5 +54,11 @@
   },
   "faq": {
     "title": "Časté otázky"
+  },
+  "edition": {
+    "eyebrow": "Edice č. 1",
+    "title": "Spearmint",
+    "text": "Čistá, svěží máta. První příchuť PRESTO – a rovnou ta, se kterou začínáme.",
+    "comingSoon": "Další příchutě připravujeme"
   }
 }

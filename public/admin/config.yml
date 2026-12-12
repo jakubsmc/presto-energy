@@ -49,6 +49,14 @@ collections:
                 fields:
                   - { label: Nadpis, name: title, widget: string }
                   - { label: Text, name: text, widget: text }
+          - label: Edice / příchuť
+            name: edition
+            widget: object
+            fields:
+              - { label: Nadpisek, name: eyebrow, widget: string }
+              - { label: Název příchutě, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Dlaždice „připravujeme“, name: comingSoon, widget: string }
           - label: Jak na to
             name: steps
             widget: object

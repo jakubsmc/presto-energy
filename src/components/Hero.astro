@@ -2,10 +2,12 @@
 import home from '../content/home.json';
 import product from '../content/product.json';
 const { hero } = home;
+const word = (home as any).edition?.title || product.flavour;
 ---
 <section class="hero" data-scrub aria-labelledby="hero-title">
   <div class="hero__stage">
     <div class="hero__glow" aria-hidden="true"></div>
+    <p class="hero__word" aria-hidden="true">{word}</p>
     <div class="hero__streak-wrap" aria-hidden="true"><div class="hero__streak"></div></div>
     <div class="container hero__grid">
       <div class="hero__copy">
@@ -37,34 +39,29 @@ const { hero } = home;
 <style>
   /*
    * PERFORMANCE RULES (keep it 120 fps):
-   * - Scroll motion uses CSS scroll-driven animations (animation-timeline),
-   *   which the browser runs in sync with scrolling, off the main thread.
-   * - Only transform and opacity are animated. No animated gradients, filters,
-   *   shadows or layout properties.
-   * - Browsers without scroll-driven animations get the same motion via the
-   *   --p variable set by src/scripts/motion.ts (see @supports not … below).
+   * - Scroll motion = CSS scroll-driven animations (animation-timeline), off the main thread.
+   * - Only transform and opacity animate. Longhand animation-* properties on purpose
+   *   (the CSS minifier would fold a shorthand + timeline into an invalid declaration).
+   * - Browsers without scroll timelines use --p from src/scripts/motion.ts.
    */
   .hero {
     --p: 0;
     position: relative;
     height: 170vh;
-    /* matches the bottom of the stage gradient, so a collapsing mobile toolbar never reveals a seam */
-    background: var(--c-brand-soft);
+    background: var(--c-background);
   }
   .hero__stage {
     position: sticky;
     top: 0;
     height: 100vh;
     height: 100svh;
-    min-height: 600px;
+    min-height: 620px;
     display: grid;
     align-items: center;
     overflow: hidden;
     padding-top: 64px;
-    background: linear-gradient(180deg, var(--c-background), var(--c-brand-soft));
+    background: radial-gradient(120% 80% at 70% 100%, var(--c-brand-soft), var(--c-background) 70%);
   }
-
-  /* Static gradient; only its transform/opacity animate. */
   .hero__glow {
     position: absolute;
     width: 70vmax;
@@ -75,61 +72,83 @@ const { hero } = home;
     border-radius: 50%;
     background: radial-gradient(
       circle,
-      color-mix(in srgb, var(--c-brand) 55%, transparent) 0,
-      color-mix(in srgb, var(--c-brand) 18%, transparent) 35%,
+      color-mix(in srgb, var(--c-brand) 45%, transparent) 0,
+      color-mix(in srgb, var(--c-brand) 12%, transparent) 35%,
       transparent 65%
     );
     transform: scale(0.75);
-    opacity: 0.85;
+    opacity: 0.8;
     will-change: transform, opacity;
   }
 
-  /* Light streak: soft edges are baked into the gradient (no blur/shadow). */
+  /* Giant outlined flavour word running behind the product */
+  .hero__word {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    margin: 0;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: clamp(9rem, 30vw, 28rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--c-brand) 35%, transparent);
+    transform: translate(5%, -45%);
+    will-change: transform;
+    user-select: none;
+  }
+
   .hero__streak-wrap {
     position: absolute;
     left: -25%;
     right: -25%;
-    top: 62%;
+    top: 64%;
     height: 60px;
     margin-top: -30px;
-    transform: rotate(-14deg) translateX(-30%);
+    transform: rotate(-14deg) translateX(-12%);
     will-change: transform;
   }
   .hero__streak {
     width: 100%;
     height: 100%;
-    background:
-      linear-gradient(
-        180deg,
-        transparent 0,
-        color-mix(in srgb, var(--c-accent) 25%, transparent) 30%,
-        var(--c-accent) 44%,
-        #fff 50%,
-        var(--c-accent) 56%,
-        color-mix(in srgb, var(--c-accent) 25%, transparent) 70%,
-        transparent 100%
-      );
-    mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+    background: linear-gradient(
+      180deg,
+      transparent 0,
+      color-mix(in srgb, var(--c-accent) 22%, transparent) 30%,
+      var(--c-accent) 44%,
+      #fff 50%,
+      var(--c-accent) 56%,
+      color-mix(in srgb, var(--c-accent) 22%, transparent) 70%,
+      transparent 100%
+    );
+    /* visible only on the product side, so it never runs under the text */
+    mask-image: linear-gradient(90deg, transparent 0 44%, #000 58%, #000 80%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0 44%, #000 58%, #000 80%, transparent);
     opacity: 0.9;
   }
 
   .hero__grid {
     position: relative;
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 3rem;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
     align-items: center;
   }
   .hero__copy {
     will-change: transform, opacity;
+  }
+  .hero__copy h1 {
+    margin-bottom: 0.3em;
   }
   .hero__copy .lead {
     margin-bottom: 2rem;
   }
   .hero__product {
     justify-self: center;
-    width: min(100%, 340px);
+    width: min(100%, 360px);
     transform: translateY(4vh) rotate(-9deg);
     will-change: transform;
   }
@@ -138,8 +157,8 @@ const { hero } = home;
     height: auto;
     border-radius: 14px;
     box-shadow:
-      0 50px 80px -30px color-mix(in srgb, var(--c-brand-deep) 60%, transparent),
-      0 12px 30px -10px rgb(0 0 0 / 0.25);
+      0 60px 100px -40px color-mix(in srgb, var(--c-brand) 55%, transparent),
+      0 20px 40px -10px rgb(0 0 0 / 0.6);
   }
   .hero__caption {
     position: absolute;
@@ -150,8 +169,11 @@ const { hero } = home;
     padding-inline: 1.25rem;
     text-align: center;
     font-family: var(--font-display);
-    font-size: clamp(1.15rem, 2.4vw, 1.6rem);
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    color: var(--c-brand);
     opacity: 0;
     will-change: transform, opacity;
   }
@@ -189,7 +211,7 @@ const { hero } = home;
     to { opacity: 0.9; transform: none; }
   }
 
-  /* ---------- Scroll-driven (native, compositor) ---------- */
+  /* ---------- Scroll-driven (native) ---------- */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .hero {
@@ -198,6 +220,7 @@ const { hero } = home;
       .hero__copy,
       .hero__product,
       .hero__glow,
+      .hero__word,
       .hero__streak-wrap,
       .hero__caption {
         animation-timing-function: linear;
@@ -209,6 +232,7 @@ const { hero } = home;
       .hero__copy { animation-name: copy-d; }
       .hero__product { animation-name: product-d; }
       .hero__glow { animation-name: glow; }
+      .hero__word { animation-name: word-run; }
       .hero__streak-wrap { animation-name: streak-d; }
       .hero__caption { animation-name: caption; }
     }
@@ -216,30 +240,33 @@ const { hero } = home;
 
   @keyframes copy-d {
     from { transform: none; opacity: 1; }
-    to { transform: translateY(-8vh); opacity: 0.35; }
+    to { transform: translateY(-8vh); opacity: 0.3; }
   }
   @keyframes product-d {
     from { transform: translateY(4vh) rotate(-9deg) scale(1); }
     to { transform: translateY(0) rotate(0deg) scale(1.08); }
   }
   @keyframes glow {
-    from { transform: scale(0.75); opacity: 0.85; }
+    from { transform: scale(0.75); opacity: 0.8; }
     to { transform: scale(1.35); opacity: 1; }
   }
+  @keyframes word-run {
+    from { transform: translate(5%, -45%); }
+    to { transform: translate(-35%, -45%); }
+  }
   @keyframes streak-d {
-    from { transform: rotate(-14deg) translateX(-30%); }
-    to { transform: rotate(-14deg) translateX(30%); }
+    from { transform: rotate(-14deg) translateX(-12%); }
+    to { transform: rotate(-14deg) translateX(14%); }
   }
   @keyframes caption {
     0%, 55% { transform: translateY(24px); opacity: 0; }
     85%, 100% { transform: none; opacity: 1; }
   }
 
-  /* ---------- Fallback: JS sets --p (older browsers) ---------- */
   @supports not (animation-timeline: view()) {
     .hero__copy {
       transform: translateY(calc(var(--p) * -8vh));
-      opacity: calc(1 - var(--p) * 0.65);
+      opacity: calc(1 - var(--p) * 0.7);
     }
     .hero__product {
       transform: translateY(calc((1 - var(--p)) * 4vh)) rotate(calc(-9deg + var(--p) * 9deg))
@@ -248,8 +275,11 @@ const { hero } = home;
     .hero__glow {
       transform: scale(calc(0.75 + var(--p) * 0.6));
     }
+    .hero__word {
+      transform: translate(calc(5% - var(--p) * 40%), -45%);
+    }
     .hero__streak-wrap {
-      transform: rotate(-14deg) translateX(calc(-30% + var(--p) * 60%));
+      transform: rotate(-14deg) translateX(calc(-12% + var(--p) * 26%));
     }
     .hero__caption {
       opacity: clamp(0, calc((var(--p) - 0.55) * 3.3), 1);
@@ -265,14 +295,18 @@ const { hero } = home;
     .hero__stage {
       align-items: start;
       min-height: 0;
-      padding-top: 96px;
+      padding-top: 92px;
     }
     .hero__glow {
       left: 50%;
       top: 85%;
     }
+    .hero__word {
+      top: 72%;
+      font-size: 42vw;
+    }
     .hero__streak-wrap {
-      top: 78%;
+      top: 80%;
       height: 48px;
       margin-top: -24px;
       transform: rotate(-18deg) translateX(-35%);
@@ -280,14 +314,18 @@ const { hero } = home;
     .hero__grid {
       grid-template-columns: 1fr;
       text-align: center;
-      gap: 2rem;
+      gap: 1.75rem;
+    }
+    .hero__copy h1 {
+      font-size: clamp(3rem, 15vw, 4.6rem);
     }
     .hero__copy .lead {
       margin-inline: auto;
       margin-bottom: 1.5rem;
+      font-size: 1.02rem;
     }
     .hero__product {
-      width: min(56vw, 250px);
+      width: min(52vw, 240px);
       transform: rotate(-10deg);
     }
     .hero__caption {
@@ -308,8 +346,8 @@ const { hero } = home;
         opacity: calc(1 - var(--p) * 1.8);
       }
       .hero__product {
-        transform: translateY(calc(var(--p) * -36vh)) rotate(calc(-10deg + var(--p) * 10deg))
-          scale(calc(1 + var(--p) * 0.35));
+        transform: translateY(calc(var(--p) * -38vh)) rotate(calc(-10deg + var(--p) * 10deg))
+          scale(calc(1 + var(--p) * 0.4));
       }
       .hero__glow {
         transform: translateY(calc(var(--p) * -25vh)) scale(calc(0.75 + var(--p) * 0.7));
@@ -327,10 +365,10 @@ const { hero } = home;
   }
   @keyframes product-m {
     from { transform: translateY(0) rotate(-10deg) scale(1); }
-    to { transform: translateY(-36vh) rotate(0deg) scale(1.35); }
+    to { transform: translateY(-38vh) rotate(0deg) scale(1.4); }
   }
   @keyframes glow-m {
-    from { transform: translateY(0) scale(0.75); opacity: 0.85; }
+    from { transform: translateY(0) scale(0.75); opacity: 0.8; }
     to { transform: translateY(-25vh) scale(1.45); opacity: 1; }
   }
   @keyframes streak-m {
