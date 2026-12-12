@@ -57,6 +57,16 @@ collections:
               - { label: Název příchutě, name: title, widget: string }
               - { label: Text, name: text, widget: text }
               - { label: Dlaždice „připravujeme“, name: comingSoon, widget: string }
+              - { label: Tlačítko, name: cta, widget: string }
+          - label: Panely pod úvodem
+            name: panels
+            widget: list
+            fields:
+              - { label: Nadpisek, name: eyebrow, widget: string }
+              - { label: Nadpis, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Barva pozadí, name: tone, widget: select, options: [{ label: Bílá, value: white }, { label: Světle mátová, value: soft }, { label: Mátová, value: brand }] }
+              - { label: Náklon krabičky (°), name: tilt, widget: string }
           - label: Jak na to
             name: steps
             widget: object
@@ -197,6 +207,7 @@ collections:
               - { label: Pozadí, name: background, widget: color }
               - { label: Plochy, name: surface, widget: color }
               - { label: Linky, name: line, widget: color }
+              - { label: Tmavé pozadí (edice), name: night, widget: color }
           - label: Písma
             name: fonts
             widget: object

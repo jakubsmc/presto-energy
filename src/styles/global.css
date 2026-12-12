@@ -40,31 +40,29 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  line-height: 0.92;
-  letter-spacing: -0.005em;
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   margin: 0 0 0.4em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(3.4rem, 10vw, 9rem);
+  font-size: clamp(2.6rem, 6vw, 5rem);
 }
 
 h2 {
-  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  font-size: clamp(2.2rem, 5vw, 4rem);
 }
 
 h3 {
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-  line-height: 1;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.1;
 }
 
 ::selection {
   background: var(--c-brand);
-  color: var(--c-background);
+  color: var(--c-ink);
 }
 
 p {
@@ -85,11 +83,11 @@ p {
 
 .eyebrow {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--c-brand);
+  color: var(--c-brand-deep);
   margin-bottom: 1rem;
 }
 
@@ -107,19 +105,24 @@ p {
   padding: 0.95rem 1.6rem;
   border: 0;
   border-radius: 999px;
-  background: var(--c-brand);
+  background: var(--c-ink);
   color: var(--c-background);
   font: inherit;
   font-weight: 750;
   letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
-  background: var(--c-ink);
+  transform: translateY(-2px) scale(1.03);
+  background: var(--c-brand);
+  color: var(--c-ink);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn:disabled {

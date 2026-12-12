@@ -6,6 +6,22 @@
     "cta": "Chci vědět první",
     "caption": "30 papírků. Jedna tenká krabička."
   },
+  "panels": [
+    {
+      "eyebrow": "Bez vody. Bez tablety.",
+      "title": "Stačí papírek na jazyk.",
+      "text": "Položíte, necháte rozpustit a jdete dál. Nic nezapíjíte, nic nežvýkáte.",
+      "tone": "soft",
+      "tilt": "-8"
+    },
+    {
+      "eyebrow": "Do kapsy",
+      "title": "30 papírků. Jedna tenká krabička.",
+      "text": "Vejde se do peněženky, batohu i saka. Máte ho po ruce, kdykoli se hodí.",
+      "tone": "brand",
+      "tilt": "9"
+    }
+  ],
   "statement": "Žádná voda. Žádná tableta. Jen papírek na jazyk.",
   "features": {
     "title": "Malý formát. Velký rozdíl.",
@@ -59,6 +75,7 @@
     "eyebrow": "Edice č. 1",
     "title": "Spearmint",
     "text": "Čistá, svěží máta. První příchuť PRESTO – a rovnou ta, se kterou začínáme.",
-    "comingSoon": "Další příchutě připravujeme"
+    "comingSoon": "Další příchutě připravujeme",
+    "cta": "Chci vědět první"
   }
 }

@@ -115,11 +115,11 @@ const { waitlist } = home;
 <style>
   .waitlist {
     background: var(--c-brand);
-    color: var(--c-background);
+    color: var(--c-ink);
   }
   .waitlist h2 {
-    font-size: clamp(3.4rem, 9vw, 7.5rem);
-    line-height: 0.85;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1;
   }
   .waitlist__inner {
     display: grid;
@@ -128,14 +128,14 @@ const { waitlist } = home;
     align-items: start;
   }
   .waitlist .lead {
-    color: var(--c-background);
+    color: var(--c-ink);
   }
   .waitlist__form {
     background: var(--c-background);
     color: var(--c-ink);
     border-radius: var(--radius);
     padding: clamp(1.5rem, 4vw, 2.5rem);
-    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.6);
+    box-shadow: 0 40px 80px -40px rgb(10 38 34 / 0.45);
   }
   .field label {
     display: block;
@@ -205,7 +205,7 @@ const { waitlist } = home;
   .chip input:checked + span {
     background: var(--c-brand);
     border-color: var(--c-brand);
-    color: var(--c-background);
+    color: var(--c-ink);
     font-weight: 650;
   }
   .chip input:focus-visible + span {
