@@ -111,7 +111,35 @@ function flatTex(color) {
 
 const Wb = 0.6, Hb = 1.0;
 const front = await loadTex('./box-front.png');
+// paperboard grain: fine noise + faint fibres -> bump & roughness variation
+function grainTex(size, strength, fibres) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d');
+  const img = g.createImageData(size, size);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 128 + (Math.random() - 0.5) * 255 * strength;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  if (fibres) {
+    for (let k = 0; k < size * 3; k++) {
+      const x = Math.random() * size, y = Math.random() * size, l = 4 + Math.random() * 18, a = Math.random() * Math.PI;
+      g.strokeStyle = `rgba(${Math.random() < 0.5 ? '255,255,255' : '0,0,0'},${0.05 + Math.random() * 0.08})`;
+      g.lineWidth = 0.6;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(num('grep', 3), num('grep', 3) * 1.66);
+  return t;
+}
+const bumpT = grainTex(1024, num('gs', 0.55), true);
+const roughT = grainTex(512, 0.35, false);
 const mat = (map) => new THREE.MeshPhysicalMaterial({
+  bumpMap: bumpT,
+  bumpScale: num('bump', 0.6),
+  roughnessMap: roughT,
   map,
   roughness: num('rough', 0.42),
   metalness: 0,
@@ -140,7 +168,7 @@ if (num('gloss', 1)) {
   const a = num('ga', 0.32);
   // broad soft glow from the top-left (key light falloff)
   const rg = g.createRadialGradient(80, 60, 0, 80, 60, 900);
-  rg.addColorStop(0, `rgba(255,255,255,${a * 0.55})`); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  rg.addColorStop(0, `rgba(255,255,255,${a * num('glow', 0.15)})`); rg.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = rg; g.fillRect(0, 0, 600, 1000);
   // crisp diagonal sheen band
   g.save(); g.translate(300, 500); g.rotate(THREE.MathUtils.degToRad(num('gr', -32)));
