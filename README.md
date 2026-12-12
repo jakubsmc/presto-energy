@@ -28,7 +28,8 @@ Při vyčerpání se web pozastaví.
 
 - Uložení v `/admin` **nespouští** nasazení (commit obsahuje `[skip netlify]`).
   Po dokončení úprav: Netlify → Deploys → **Trigger deploy**.
-- Vývoj probíhá ve větvi `dev` (náhledy zdarma), do `main` se slučují hotové celky.
+- Vývoj probíhá ve větvi `preview` → náhled na https://preview--presto-energy.netlify.app
+  (bez kreditů za nasazení). Do `main` se slučuje jen schválená dávka změn = 1 nasazení.
 
 ## Lokální vývoj
 
