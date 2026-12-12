@@ -13,7 +13,6 @@ import home from '../content/home.json';
   }
   .statement__text {
     font-family: var(--font-display);
-    font-weight: 800;
     font-size: clamp(2.4rem, 7vw, 6rem);
     line-height: 1;
     letter-spacing: -0.03em;
@@ -26,8 +25,14 @@ import home from '../content/home.json';
     display: inline-block;
     opacity: 0.16;
   }
+  /* last words get a marker stroke in the exact box green (text stays dark for contrast) */
   .statement__text :global(.word:nth-last-child(-n + 3)) {
-    color: var(--c-brand-deep);
+    background: linear-gradient(transparent 56%, var(--c-brand) 56%, var(--c-brand) 90%, transparent 90%);
+    padding-inline: 0.04em;
+  }
+  .statement__text :global(.word:nth-last-child(-n + 3):not(:last-child)) {
+    padding-right: 0.3em;
+    margin-right: -0.26em;
   }
 
   @supports (animation-timeline: view()) {

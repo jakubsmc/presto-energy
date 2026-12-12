@@ -1,18 +1,18 @@
 {
   "colors": {
     "brand": "#4ADEBE",
-    "brandDeep": "#0B7D65",
-    "brandSoft": "#E3F8F2",
-    "logoLight": "#B4FDEF",
-    "logoMid": "#82FDE4",
-    "logoStrong": "#5AFCDB",
+    "brandDeep": "#18816A",
+    "brandSoft": "#E1F9F4",
+    "logoLight": "#BEF3E8",
+    "logoMid": "#86E9D4",
+    "logoStrong": "#4ADEBE",
     "accent": "#F2F23A",
-    "ink": "#0A2622",
-    "inkSoft": "#4F6863",
+    "ink": "#09251F",
+    "inkSoft": "#4C6761",
     "background": "#FFFFFF",
-    "surface": "#F2F6F5",
-    "line": "#DCE7E4",
-    "night": "#06231F"
+    "surface": "#F2F8F7",
+    "line": "#D9E8E5",
+    "night": "#07211C"
   },
   "fonts": {
     "display": "'Outfit Variable', 'Arial Black', sans-serif",

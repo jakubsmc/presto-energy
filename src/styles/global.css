@@ -82,13 +82,23 @@ p {
 }
 
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--c-brand-deep);
+  color: var(--c-ink);
   margin-bottom: 1rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.6em;
+  height: 0.32em;
+  border-radius: 99px;
+  background: var(--c-brand);
 }
 
 .lead {
