@@ -9,6 +9,14 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# Umami analytics proxied through our own origin (no third-party requests from the
+# browser, CSP stays 'self'). Tracker: <script src="/m/script.js" data-host-url="/m">
+[[redirects]]
+  from = "/m/*"
+  to = "https://cloud.umami.is/:splat"
+  status = 200
+  force = true
+
 # Security headers for every page. The Content-Security-Policy itself is set
 # per page in src/layouts/Base.astro (so that /admin can load the CMS).
 [[headers]]
