@@ -11,5 +11,9 @@
     "email": "jakub.cigr@seznam.cz",
     "phone": ""
   },
-  "footerNote": "Doplněk stravy. Doplněk stravy není náhradou pestré a vyvážené stravy."
+  "footerNote": "Doplněk stravy. Doplněk stravy není náhradou pestré a vyvážené stravy.",
+  "analytics": {
+    "umamiWebsiteId": "1d3628f8-f63e-4d96-9a47-e5b8b477c617",
+    "umamiScriptUrl": "https://cloud.umami.is/script.js"
+  }
 }

@@ -163,6 +163,12 @@ collections:
               - { label: E-mail, name: email, widget: string }
               - { label: Telefon, name: phone, widget: string, required: false }
           - { label: Poznámka v patičce, name: footerNote, widget: text }
+          - label: Analytika (Umami, bez cookies)
+            name: analytics
+            widget: object
+            fields:
+              - { label: Website ID (prázdné = vypnuto), name: umamiWebsiteId, widget: string, required: false, hint: "Při vypnutí upravte i zásady ochrany osobních údajů." }
+              - { label: URL skriptu, name: umamiScriptUrl, widget: string, required: false }
 
       - name: theme
         label: Barvy a písma

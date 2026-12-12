@@ -95,6 +95,8 @@ const { waitlist } = home;
         });
         const body = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(body.error || 'error');
+        // conversion event for analytics (no personal data sent)
+        (window as any).umami?.track?.('waitlist-signup', { newsletter: payload.consent_newsletter === 'yes' });
         form.reset();
         form.classList.add('is-done');
         status.dataset.state = 'ok';

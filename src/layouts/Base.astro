@@ -14,6 +14,13 @@ const { title, description = site.defaultDescription, noindex = false } = Astro.
 const pageTitle = title ? `${title} | ${site.brandName}` : site.defaultTitle;
 const canonical = new URL(Astro.url.pathname, site.siteUrl).href;
 
+// Cookieless analytics (Umami). Empty website ID in /admin = analytics off.
+const analytics = (site as any).analytics ?? {};
+const umamiId: string = analytics.umamiWebsiteId ?? '';
+const umamiSrc: string = analytics.umamiScriptUrl || 'https://cloud.umami.is/script.js';
+const umamiOrigin = umamiId ? new URL(umamiSrc).origin : '';
+const analyticsHosts = umamiId ? ` ${umamiOrigin} https://api-gateway.umami.dev` : '';
+
 // theme.json -> CSS custom properties (single source of truth for design tokens)
 const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
 const safe = (v: string) => String(v).replace(/[<>{};]/g, '');
@@ -30,7 +37,7 @@ const vars = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+      content={`default-src 'self'; script-src 'self'${umamiId ? ' ' + umamiOrigin : ''}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'${analyticsHosts}; form-action 'self'; base-uri 'self'; object-src 'none'`}
     />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -45,6 +52,7 @@ const vars = [
     <meta property="og:image" content={new URL('/images/og.png', site.siteUrl).href} />
     <meta property="og:locale" content="cs_CZ" />
     <style set:html={`:root{${vars}}`}></style>
+    {umamiId && <script is:inline defer src={umamiSrc} data-website-id={umamiId} data-do-not-track="true"></script>}
   </head>
   <body>
     <a class="skip-link" href="#main">Přeskočit na obsah</a>

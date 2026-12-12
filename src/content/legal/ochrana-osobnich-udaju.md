@@ -36,7 +36,8 @@ Neukládáme vaši IP adresu ani jiné technické identifikátory.
 Údaje nikomu neprodáváme. Pro provoz webu využíváme tyto zpracovatele:
 
 - **Supabase** – databáze, ve které jsou údaje uloženy (servery v EU, Frankfurt),
-- **Netlify** – hosting webu a zpracování odeslaného formuláře [DOPLNIT/OVĚŘIT: místo zpracování a záruky při předání mimo EU].
+- **Netlify** – hosting webu a zpracování odeslaného formuláře [DOPLNIT/OVĚŘIT: místo zpracování a záruky při předání mimo EU],
+- **Umami** – měření návštěvnosti (viz bod 7) [DOPLNIT/OVĚŘIT: region uložení dat].
 
 Pokud v budoucnu začneme používat službu pro rozesílání e-mailů, doplníme ji sem.
 
@@ -49,6 +50,10 @@ Máte právo:
 - požadovat **omezení zpracování** a **přenositelnost** údajů,
 - podat **stížnost** u Úřadu pro ochranu osobních údajů (www.uoou.gov.cz).
 
-## 7. Cookies
+## 7. Cookies a měření návštěvnosti
 
-Tento web nepoužívá cookies ani analytické a reklamní nástroje třetích stran. Pokud se to změní, budeme vás předem žádat o souhlas.
+Tento web **nepoužívá cookies** ani reklamní a sledovací nástroje.
+
+Návštěvnost měříme nástrojem **Umami**, který funguje bez cookies a neukládá nic do vašeho zařízení. Zaznamenává jen souhrnné údaje: navštívenou stránku, odkud jste přišli (např. z Instagramu), typ prohlížeče, operačního systému a zařízení a zemi. Vaše IP adresa se neukládá a údaje nelze přiřadit ke konkrétní osobě. Měříme také, kolikrát byl odeslán formulář pro zápis na waitlist – bez e-mailu či jiných údajů z formuláře.
+
+Účelem je zjistit, jak je web používán a odkud návštěvníci přicházejí; právním základem je náš oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR). Pokud máte v prohlížeči zapnuto „Do Not Track“ (Nesledovat), měření se u vás neprovádí.
