@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+<head>
+<style>html,body{margin:0;background:transparent;overflow:hidden}</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const q = new URLSearchParams(location.search);
+const num = (k, d) => (q.has(k) ? Number(q.get(k)) : d);
+const W = num('w', 1200), H = num('h', 1600);
+const rotY = num('ry', -28), rotX = num('rx', 6), rotZ = num('rz', 0);
+const D = num('d', 0.085);
+const MINT = '#4ADEBE';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = num('exp', 1.0);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+// custom photo studio: dim grey room + softboxes -> crisp, believable reflections
+function studio() {
+  const env = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: num('roomc', 0x3a4a47), side: THREE.BackSide }));
+  env.add(room);
+  const panel = (w, h, x, y, z, intensity) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(intensity, intensity, intensity), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m);
+  };
+  panel(5, 7, -6, 3, 6, num('sb1', 3.0));   // big key softbox, front left
+  panel(1.2, 9, 7, 1, -2, num('sb2', 4.0));  // strip light, right rear (edge highlight)
+  panel(8, 2, 0, 9, 1, num('sb3', 1.6));     // top light
+  panel(4, 4, 5, -1, 7, num('sb4', 0.6));    // weak fill, front right
+  // narrow strip near the camera axis -> soft diagonal gloss streak on the front
+  if (num('streak', 1)) {
+    const st = new THREE.Mesh(new THREE.PlaneGeometry(num('stw', 0.9), 14), new THREE.MeshBasicMaterial({ color: new THREE.Color(num('sti', 2.2), num('sti', 2.2), num('sti', 2.2)), side: THREE.DoubleSide }));
+    st.position.set(num('stx', -7.5), num('sty', 0), num('stz', 5)); st.lookAt(0, 0, 0); st.rotateZ(THREE.MathUtils.degToRad(num('str', 25))); env.add(st);
+  }
+  return env;
+}
+scene.environment = pmrem.fromScene(q.get('room') ? new RoomEnvironment() : studio(), 0.02).texture;
+scene.environmentIntensity = num('env', 0.9);
+
+const camera = new THREE.PerspectiveCamera(num('fov', 20), W / H, 0.1, 50);
+camera.position.set(0, 0, 4.6);
+camera.lookAt(0, 0, 0);
+
+// key light (soft, from upper left) + rim light (right, behind) for a studio look
+const key = new THREE.SpotLight(0xffffff, num('key', 1.4), 0, THREE.MathUtils.degToRad(num('cone', 24)), 1, 0);
+key.position.set(-2.2, 2.8, 4.2);
+key.target.position.set(0, 0.15, 0);
+scene.add(key.target);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xe8fff9, num('rim', 0.6));
+rim.position.set(3.5, 1.5, -2);
+scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffffff, 0.35);
+fill.position.set(2, -2, 3);
+scene.add(fill);
+
+const loadTex = (src) => new Promise((res) => new THREE.TextureLoader().load(src, (t) => {
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  res(t);
+}));
+
+// side artwork generated from the front design (band + brand name)
+function sideTex(bandTop, bandBottom, lineTop, lineBottom, flip) {
+  const c = document.createElement('canvas');
+  c.width = 120; c.height = 1063;
+  const g = c.getContext('2d');
+  g.fillStyle = MINT; g.fillRect(0, 0, c.width, c.height);
+  const band = g.createLinearGradient(0, bandTop, 0, bandBottom);
+  band.addColorStop(0, 'rgba(255,255,255,0)');
+  band.addColorStop(0.35, 'rgba(255,255,255,0.85)');
+  band.addColorStop(0.65, 'rgba(255,255,255,0.85)');
+  band.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = band; g.fillRect(0, bandTop, c.width, bandBottom - bandTop);
+  const ln = g.createLinearGradient(0, lineTop - 6, 0, lineBottom + 6);
+  ln.addColorStop(0, 'rgba(242,242,58,0)'); ln.addColorStop(0.5, '#F4F43C'); ln.addColorStop(1, 'rgba(242,242,58,0)');
+  g.fillStyle = ln; g.fillRect(0, lineTop - 6, c.width, lineBottom - lineTop + 12);
+  g.save();
+  g.translate(c.width / 2, 300);
+  g.rotate(flip ? Math.PI / 2 : -Math.PI / 2);
+  g.fillStyle = '#B4FDEF';
+  g.font = 'italic 900 64px "Arial Black", Arial, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('PRESTO', 0, 4);
+  g.restore();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function flatTex(color) {
+  const c = document.createElement('canvas'); c.width = c.height = 8;
+  const g = c.getContext('2d'); g.fillStyle = color; g.fillRect(0, 0, 8, 8);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+const Wb = 0.6, Hb = 1.0;
+const front = await loadTex('./box-front.png');
+const mat = (map) => new THREE.MeshPhysicalMaterial({
+  map,
+  roughness: num('rough', 0.42),
+  metalness: 0,
+  clearcoat: num('cc', 0.85),
+  clearcoatRoughness: num('ccr', 0.2),
+  sheen: 0.15,
+});
+// face order: +x, -x, +y, -y, +z, -z
+const mats = [
+  mat(sideTex(520, 670, 547, 568, false)),
+  mat(sideTex(600, 750, 708, 730, true)),
+  mat(flatTex('#52E2C4')),
+  mat(flatTex('#3FCFAF')),
+  mat(front),
+  mat(flatTex(MINT)),
+];
+const geo = new RoundedBoxGeometry(Wb, Hb, D, 4, num('r', 0.006));
+const box = new THREE.Mesh(geo, mats);
+box.rotation.set(THREE.MathUtils.degToRad(rotX), THREE.MathUtils.degToRad(rotY), THREE.MathUtils.degToRad(rotZ), 'YXZ');
+scene.add(box);
+
+// gloss overlay on the front: soft diagonal sheen like light on laminated card
+if (num('gloss', 1)) {
+  const c = document.createElement('canvas'); c.width = 600; c.height = 1000;
+  const g = c.getContext('2d');
+  const a = num('ga', 0.32);
+  // broad soft glow from the top-left (key light falloff)
+  const rg = g.createRadialGradient(80, 60, 0, 80, 60, 900);
+  rg.addColorStop(0, `rgba(255,255,255,${a * 0.55})`); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, 600, 1000);
+  // crisp diagonal sheen band
+  g.save(); g.translate(300, 500); g.rotate(THREE.MathUtils.degToRad(num('gr', -32)));
+  const off = num('go', -260);
+  const lg = g.createLinearGradient(off - 120, 0, off + 120, 0);
+  lg.addColorStop(0, 'rgba(255,255,255,0)');
+  lg.addColorStop(0.42, `rgba(255,255,255,${a})`);
+  lg.addColorStop(0.5, `rgba(255,255,255,${a * 1.25})`);
+  lg.addColorStop(0.58, `rgba(255,255,255,${a})`);
+  lg.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = lg; g.fillRect(off - 120, -1200, 240, 2400);
+  g.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const gm = new THREE.MeshBasicMaterial({ map: t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const gp = new THREE.Mesh(new THREE.PlaneGeometry(Wb - 0.004, Hb - 0.004), gm);
+  gp.position.z = D / 2 + 0.0008;
+  box.add(gp);
+}
+
+// fit: scale so the box fills ~86 % of the frame height
+box.updateMatrixWorld();
+const bb = new THREE.Box3().setFromObject(box);
+const size = bb.getSize(new THREE.Vector3());
+const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+const visW = visH * camera.aspect;
+const s = Math.min((visH * num('fill', 0.88)) / size.y, (visW * num('fill', 0.88)) / size.x);
+box.scale.setScalar(s);
+const c = new THREE.Box3().setFromObject(box).getCenter(new THREE.Vector3());
+box.position.sub(c);
+
+renderer.render(scene, camera);
+window.__done = true;
+</script>
+</body>
+</html>

@@ -16,6 +16,12 @@ const tilt = (v?: string) => {
   return Number.isFinite(n) ? Math.max(-30, Math.min(30, n)) : 0;
 };
 const tones = ['white', 'soft', 'brand'];
+// 3D renders of the box (made from the flat front artwork), one angle per panel
+const shots = [
+  { name: 'box-3d-right', w: 703, h: 1200 },
+  { name: 'box-3d-left', w: 716, h: 1200 },
+  { name: 'box-3d-front', w: 733, h: 1200 },
+];
 const all = [
   { eyebrow: hero.eyebrow, title: hero.title, text: hero.lead, tone: 'white', tilt: '0', hero: true },
   ...panels.map((p) => ({ ...p, hero: false })),
@@ -32,13 +38,14 @@ const all = [
       <div class="panel__inner container">
         <div class="panel__product">
           <div class="panel__disc" aria-hidden="true"></div>
+          <div class="panel__shadow" aria-hidden="true"></div>
           <div class="panel__box">
             <picture>
-              <source srcset="/images/box-front.webp" type="image/webp" />
+              <source srcset={`/images/${shots[i % 3].name}.webp`} type="image/webp" />
               <img
-                src="/images/box-front.png"
-                width="638"
-                height="1063"
+                src={`/images/${shots[i % 3].name}.png`}
+                width={shots[i % 3].w}
+                height={shots[i % 3].h}
                 alt={p.hero ? alt : ''}
                 fetchpriority={p.hero ? 'high' : undefined}
                 loading={p.hero ? 'eager' : 'lazy'}
@@ -112,7 +119,7 @@ const all = [
     justify-self: center;
     display: grid;
     place-items: center;
-    width: min(100%, 300px, calc((100svh - 220px) * 0.6));
+    width: min(100%, 360px, calc((100svh - 200px) * 0.6));
   }
   .panel__disc {
     position: absolute;
@@ -135,10 +142,19 @@ const all = [
   .panel__box img {
     width: 100%;
     height: auto;
-    border-radius: 12px;
-    box-shadow:
-      0 50px 80px -40px rgb(10 38 34 / 0.55),
-      0 14px 28px -12px rgb(10 38 34 / 0.35);
+  }
+  /* soft contact shadow under the floating box (gradient, no blur filter = cheap) */
+  .panel__shadow {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -9%;
+    height: 12%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(10 38 34 / 0.35), rgb(10 38 34 / 0.12) 55%, transparent);
+  }
+  .panel--brand .panel__shadow {
+    background: radial-gradient(closest-side, rgb(6 35 31 / 0.45), rgb(6 35 31 / 0.15) 55%, transparent);
   }
 
   .panel__copy {
@@ -175,6 +191,13 @@ const all = [
       animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
       animation-fill-mode: both;
     }
+    .panel--hero .panel__shadow {
+      animation-name: disc-in;
+      animation-duration: 1.3s;
+      animation-delay: 0.15s;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      animation-fill-mode: both;
+    }
     .panel--hero .panel__box {
       animation-name: box-in;
       animation-duration: 1.3s;
@@ -202,6 +225,7 @@ const all = [
       /* incoming panel: box swings up, disc grows, copy slides in */
       .panel:not(.panel--hero) .panel__box,
       .panel:not(.panel--hero) .panel__disc,
+      .panel:not(.panel--hero) .panel__shadow,
       .panel:not(.panel--hero) .panel__copy {
         animation-timing-function: linear;
         animation-fill-mode: both;
@@ -215,6 +239,10 @@ const all = [
       .panel:not(.panel--hero) .panel__disc {
         animation-name: disc-grow;
         animation-range: entry 20% entry 100%;
+      }
+      .panel:not(.panel--hero) .panel__shadow {
+        animation-name: disc-grow;
+        animation-range: entry 50% entry 100%;
       }
       .panel:not(.panel--hero) .panel__copy {
         animation-name: copy-in;
