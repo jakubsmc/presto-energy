@@ -2,6 +2,22 @@
 
 Teaserový web s waitlistem pro značku PRESTO (pracovní název).
 
+## Adresy
+
+| Co | Adresa |
+|---|---|
+| **Ostrý web** | https://presto-energy.netlify.app |
+| **Náhled (větev `preview`)** | https://preview--presto-energy.netlify.app |
+| **Správa obsahu (admin)** | https://presto-energy.netlify.app/admin/ |
+
+## Jak se mění a zveřejňuje obsah
+
+1. **Úpravy v adminu** se uloží do GitHubu (větev `main`), ale web se nezmění – commit má `[skip netlify]`.
+   Uložené úpravy se nechávají čekat.
+2. **Úpravy kódu** (Claude) jdou do větve `preview` → vidět na náhledové adrese, zdarma.
+3. **Zveřejnění** dělá Claude na pokyn majitele: sloučí schválené změny z `preview` a čekající úpravy
+   z adminu do `main` → **jedno** produkční nasazení (15 kreditů Netlify).
+
 - **Astro** (statický web) → hosting **Netlify**
 - **Sveltia CMS** na `/admin`: editace textů, složení, FAQ, dotazníku, barev a údajů provozovatele
 - **Netlify Function** `netlify/functions/waitlist.mts` → zapisuje do **Supabase** (tabulka `waitlist`, RLS zapnuté)
