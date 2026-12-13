@@ -233,6 +233,38 @@ const alt = `Krabička ${product.name}, příchuť ${product.flavour}, ${product
   }
 
 
+  /* ---------- On scroll: box lifts and turns, strips fly apart, copy slides away ----------
+   * Wrapper elements only (children keep their intro/float animations).
+   * Scroll timeline of the page, first 70 % of a screen. Longhands on purpose. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .panel__product,
+      .strips,
+      .panel__copy {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: scroll(root block);
+        animation-range: 0 70vh;
+      }
+      .panel__product { animation-name: product-out; }
+      .strips { animation-name: strips-out; }
+      .panel__copy { animation-name: copy-out; }
+    }
+  }
+  @keyframes product-out {
+    from { transform: none; }
+    to { transform: translateY(-6vh) rotate(-10deg) scale(1.12); }
+  }
+  @keyframes strips-out {
+    from { transform: none; opacity: 1; }
+    to { transform: scale(1.7) rotate(12deg); opacity: 0; }
+  }
+  @keyframes copy-out {
+    from { transform: none; opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+  }
+
   @media (max-width: 820px) {
     .hero {
       min-height: 0;

@@ -5,7 +5,7 @@ const { features } = home;
 <section class="features section" id="vyhody" aria-labelledby="features-title">
   <div class="container">
     <h2 id="features-title" data-reveal>{features.title}</h2>
-    <ul class="features__grid" role="list" aria-label="Výhody (na mobilu posuňte do strany)">
+    <ul class="features__grid" role="list" aria-label="Výhody">
       {features.items.map((item, i) => (
         <li class="tile" data-reveal style={`--reveal-delay:${i * 120}ms`}>
           <span class="tile__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -92,31 +92,25 @@ const { features } = home;
     to { transform: none; }
   }
 
+  /* mobile: simple stacked list, no sideways scrolling */
   @media (max-width: 820px) {
     .features h2 {
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
     .features__grid {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      margin-inline: -1.25rem;
-      padding: 0.25rem 1.25rem 1rem;
-      scroll-padding-inline: 1.25rem;
-    }
-    .features__grid::-webkit-scrollbar {
-      display: none;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
     }
     .tile {
-      flex: 0 0 76%;
-      min-height: 240px;
-      padding: 1.5rem 1.4rem;
-      scroll-snap-align: start;
+      min-height: 0;
+      padding: 1.25rem 1.25rem 1.2rem;
+    }
+    .tile h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.25em;
     }
     .tile__num {
-      font-size: 7rem;
+      font-size: 4.5rem;
     }
   }
 </style>
