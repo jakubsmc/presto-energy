@@ -24,7 +24,7 @@ renderer.setPixelRatio(1);
 renderer.setSize(W, H);
 renderer.setClearColor(0x000000, 0);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMapping = q.get('tm') === 'none' ? THREE.NoToneMapping : q.get('tm') === 'aces' ? THREE.ACESFilmicToneMapping : THREE.NeutralToneMapping;
 renderer.toneMappingExposure = num('exp', 1.0);
 document.body.appendChild(renderer.domElement);
 
@@ -54,7 +54,7 @@ scene.environment = pmrem.fromScene(q.get('room') ? new RoomEnvironment() : stud
 scene.environmentIntensity = num('env', 0.9);
 
 const camera = new THREE.PerspectiveCamera(num('fov', 20), W / H, 0.1, 50);
-camera.position.set(0, 0, 4.6);
+camera.position.set(0, 0, num('cz', 4.6));
 camera.lookAt(0, 0, 0);
 
 // key light (soft, from upper left) + rim light (right, behind) for a studio look
