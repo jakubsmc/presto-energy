@@ -199,6 +199,28 @@ box.scale.setScalar(s);
 const c = new THREE.Box3().setFromObject(box).getCenter(new THREE.Vector3());
 box.position.sub(c);
 
+// optional cast shadow on an invisible backdrop behind the box (like a product shot on a wall)
+if (num('shadow', 0)) {
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
+  box.castShadow = true;
+  const sl = new THREE.DirectionalLight(0xffffff, num('sl', 0.5));
+  sl.position.set(num('slx', -2), num('sly', 2.2), num('slz', 6));
+  sl.castShadow = true;
+  sl.shadow.mapSize.set(2048, 2048);
+  const e = 2.2;
+  Object.assign(sl.shadow.camera, { left: -e, right: e, top: e, bottom: -e, near: 0.1, far: 20 });
+  sl.shadow.radius = num('srad', 18);
+  sl.shadow.blurSamples = 25;
+  sl.shadow.bias = -0.0005;
+  scene.add(sl);
+  const depth = new THREE.Box3().setFromObject(box).getSize(new THREE.Vector3()).z;
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: num('sop', 0.28) }));
+  wall.position.z = -depth / 2 - num('wall', 0.3);
+  wall.receiveShadow = true;
+  scene.add(wall);
+}
+
 renderer.render(scene, camera);
 window.__done = true;
 </script>
