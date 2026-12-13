@@ -13,8 +13,8 @@ def with_shadow(src, out_png, out_webp, bgcol=None):
         c.paste(sa, (pad_l+dx, pad_t+dy + (h-sa.size[1])))
         c = c.filter(ImageFilter.GaussianBlur(blur))
         return c.point(lambda v: int(v*op))
-    far = layer(int(w*0.16), int(h*0.05), int(w*0.12), 0.85)
-    near = layer(int(w*0.04), int(h*0.014), int(w*0.025), 0.8)
+    far = layer(int(w*0.15), int(h*0.045), int(w*0.12), 0.68)
+    near = layer(int(w*0.037), int(h*0.013), int(w*0.024), 0.66)
     sh = ImageChops.lighter(far, near)
     # fade the shadow in from the top so it has no visible upper boundary
     mask = Image.new('L', (1, H), 0)
