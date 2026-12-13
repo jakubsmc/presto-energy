@@ -13,6 +13,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -141,7 +142,7 @@ p {
 }
 
 .section {
-  padding-block: clamp(5rem, 12vw, 9rem);
+  padding-block: clamp(3.5rem, 8vw, 6rem);
 }
 
 .visually-hidden {

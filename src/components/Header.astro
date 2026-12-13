@@ -1,12 +1,19 @@
 ---
 import Logo from './Logo.astro';
 import home from '../content/home.json';
+const nav: { label: string; href: string }[] = (home as any).nav ?? [];
 ---
 <header class="header">
   <div class="container header__inner">
     <a href="/" class="header__logo" aria-label="PRESTO – úvod"><Logo variant="onLight" /></a>
+    {nav.length > 0 && (
+      <nav class="header__nav" aria-label="Sekce stránky">
+        {nav.map((n) => <a href={n.href.startsWith('#') ? `/${n.href}` : n.href}>{n.label}</a>)}
+      </nav>
+    )}
     <a href="/#waitlist" class="btn header__cta" data-umami-event="cta-header">{home.hero.cta}</a>
   </div>
+  <div class="header__progress" aria-hidden="true"></div>
 </header>
 
 <style>
@@ -14,7 +21,7 @@ import home from '../content/home.json';
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
-    background: color-mix(in srgb, var(--c-background) 72%, transparent);
+    background: color-mix(in srgb, var(--c-background) 85%, transparent);
     backdrop-filter: saturate(180%) blur(10px);
     -webkit-backdrop-filter: saturate(180%) blur(10px);
     border-bottom: 1px solid var(--c-line);
@@ -23,13 +30,67 @@ import home from '../content/home.json';
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1.5rem;
     height: 64px;
   }
   .header__logo :global(.logo) {
     width: 112px;
   }
+  .header__nav {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    margin-left: auto;
+  }
+  .header__nav a {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--c-ink-soft);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .header__nav a:hover {
+    color: var(--c-ink);
+  }
   .header__cta {
     padding: 0.6rem 1.1rem;
     font-size: 0.9rem;
+  }
+
+  /* reading progress: thin box-green line that fills while scrolling (no JS) */
+  .header__progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--c-brand);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .header__progress {
+        animation-name: progress;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+  @supports not (animation-timeline: scroll()) {
+    .header__progress {
+      display: none;
+    }
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @media (max-width: 820px) {
+    .header__nav {
+      display: none;
+    }
   }
 </style>

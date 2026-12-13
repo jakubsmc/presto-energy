@@ -36,7 +36,6 @@ collections:
               - { label: Hlavní nadpis, name: title, widget: string }
               - { label: Podnadpis, name: lead, widget: text, hint: "Pozor na zdravotní tvrzení – jen povolená (B12)." }
               - { label: Text tlačítka, name: cta, widget: string }
-              - { label: Popisek u krabičky (objeví se při scrollu), name: caption, widget: string }
           - label: Výhody
             name: features
             widget: object
@@ -48,35 +47,17 @@ collections:
                 fields:
                   - { label: Nadpis, name: title, widget: string }
                   - { label: Text, name: text, widget: text }
-          - label: Edice / příchuť
+          - label: Běžící nápis (pás pod výhodami)
             name: edition
             widget: object
             fields:
-              - { label: Nadpisek, name: eyebrow, widget: string }
-              - { label: Název příchutě, name: title, widget: string }
-              - { label: Text, name: text, widget: text }
-              - { label: Dlaždice „připravujeme“, name: comingSoon, widget: string }
-              - { label: Tlačítko, name: cta, widget: string }
-          - label: Panely pod úvodem
-            name: panels
+              - { label: Text nápisu, name: title, widget: string }
+          - label: Menu v hlavičce
+            name: nav
             widget: list
             fields:
-              - { label: Nadpisek (nepovinný), name: eyebrow, widget: string, required: false }
-              - { label: Nadpis, name: title, widget: string }
-              - { label: Text (nový řádek = Enter), name: text, widget: text }
-              - { label: Barva pozadí, name: tone, widget: select, options: [{ label: Bílá, value: white }, { label: Světle mátová, value: soft }, { label: Mátová, value: brand }] }
-              - { label: Náklon krabičky (°), name: tilt, widget: string }
-          - label: Jak na to
-            name: steps
-            widget: object
-            fields:
-              - { label: Nadpis, name: title, widget: string }
-              - label: Kroky
-                name: items
-                widget: list
-                fields:
-                  - { label: Nadpis, name: title, widget: string }
-                  - { label: Text, name: text, widget: text }
+              - { label: Text, name: label, widget: string }
+              - { label: "Odkaz (např. #slozeni)", name: href, widget: string }
           - label: Sekce složení
             name: composition
             widget: object
