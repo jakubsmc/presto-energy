@@ -4,7 +4,7 @@ def with_shadow(src, out_png, out_webp, bgcol=None):
     im = Image.open(src).convert('RGBA')
     bb = im.getbbox(); im = im.crop(bb)
     w, h = im.size
-    pad_l, pad_t, pad_r, pad_b = int(w*0.12), int(h*0.06), int(w*0.45), int(h*0.18)
+    pad_l, pad_t, pad_r, pad_b = int(w*0.12), int(h*0.06), int(w*0.5), int(h*0.2)
     W, H = w+pad_l+pad_r, h+pad_t+pad_b
     a = im.split()[3]
     def layer(dx, dy, blur, op, squash=1.0):
@@ -13,9 +13,16 @@ def with_shadow(src, out_png, out_webp, bgcol=None):
         c.paste(sa, (pad_l+dx, pad_t+dy + (h-sa.size[1])))
         c = c.filter(ImageFilter.GaussianBlur(blur))
         return c.point(lambda v: int(v*op))
-    far = layer(int(w*0.14), int(h*0.04), int(w*0.09), 0.5)
+    far = layer(int(w*0.14), int(h*0.04), int(w*0.12), 0.55)
     near = layer(int(w*0.035), int(h*0.012), int(w*0.022), 0.55)
     sh = ImageChops.lighter(far, near)
+    # fade the shadow in from the top so it has no visible upper boundary
+    mask = Image.new('L', (1, H), 0)
+    top, full = pad_t + int(h * 0.02), pad_t + int(h * 0.45)
+    for y in range(H):
+        t = 0 if y <= top else 1 if y >= full else (y - top) / (full - top)
+        mask.putpixel((0, y), int(255 * (t * t * (3 - 2 * t))))
+    sh = ImageChops.multiply(sh, mask.resize((W, H)))
     shadow = Image.new('RGBA', (W, H), (9, 37, 31, 0)); shadow.putalpha(sh)
     out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     out.alpha_composite(shadow); out.alpha_composite(im, (pad_l, pad_t))
